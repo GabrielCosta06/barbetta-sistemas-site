@@ -10,6 +10,8 @@ Site institucional com catálogo de cinco demonstrações e uma apresentação d
 
 O conteúdo dos modelos fica em `scripts/modelos.mjs`. A estrutura das páginas fica em `scripts/build.mjs`. Estilos, scripts do navegador e imagens estão em `src/`.
 
-## Briefing
+## Contato
 
-O formulário gera um arquivo de texto no navegador do visitante. Para receber pedidos diretamente pelo site, a Barbetta Sites precisa definir o destino comercial e integrar o envio.
+Os links comerciais abrem o WhatsApp no número configurado em `scripts/build.mjs`. A mensagem inicial acompanha o contexto da página, como o nome do modelo ou o pedido de site sob medida.
+
+As animações respeitam a preferência do dispositivo por movimento reduzido. A transição de imagem entre as páginas usa a API View Transition quando o navegador oferece suporte.

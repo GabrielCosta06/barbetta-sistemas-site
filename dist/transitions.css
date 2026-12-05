@@ -1,0 +1,53 @@
+@view-transition { navigation: auto; }
+
+@supports (view-transition-name: model-photo) {
+  :root.is-model-transition::view-transition-group(model-photo) {
+    z-index: 2;
+    overflow: clip;
+    border-radius: .7rem;
+    animation-duration: .64s;
+    animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  ::view-transition-old(model-photo), ::view-transition-new(model-photo) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  :root.is-model-transition::view-transition-old(root) {
+    animation: .36s ease-out both model-page-exit;
+  }
+
+  :root.is-model-transition::view-transition-new(root) {
+    animation: .58s cubic-bezier(.2, .75, .22, 1) both model-page-enter;
+  }
+
+  :root.is-filtering .model-card { view-transition-name: var(--filter-name); }
+  :root.is-filtering .filter[aria-pressed="true"] { view-transition-name: catalog-selection; }
+
+  :root.is-filtering::view-transition-group(*) {
+    animation-duration: .38s;
+    animation-timing-function: cubic-bezier(.22, .8, .25, 1);
+  }
+
+  :root.is-filtering::view-transition-group(catalog-selection) {
+    overflow: clip;
+    border-radius: 3rem;
+  }
+}
+
+@keyframes model-page-exit {
+  to { opacity: 0; transform: scale(.986); }
+}
+
+@keyframes model-page-enter {
+  from { opacity: 0; transform: translateY(13px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.motion-opt-in)::view-transition-group(*),
+  :root:not(.motion-opt-in)::view-transition-old(*),
+  :root:not(.motion-opt-in)::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+}

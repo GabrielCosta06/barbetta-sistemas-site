@@ -19,7 +19,7 @@ siteHeader.addEventListener('keydown', event => {
   }
 });
 
-siteHeader.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', closeMenu));
+siteHeader.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
 function updateNavigation() {
   const section = window.location.hash || '#inicio';
@@ -40,11 +40,38 @@ const modelGrid = document.querySelector('.model-grid');
 const filterButtons = filters.querySelectorAll('button');
 const cards = modelGrid.querySelectorAll('.model-card');
 const filterStatus = document.querySelector('#filter-status');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const motionToggle = document.querySelector('.motion-toggle');
+const root = document.documentElement;
+let requestedFilter = filterButtons[0];
+let filterTransition;
 
-filters.addEventListener('click', event => {
-  const button = event.target.closest('button[data-filter]');
-  if (!button) return;
+function motionIsReduced() {
+  return reducedMotion.matches && !root.classList.contains('motion-opt-in');
+}
 
+function updateMotionToggle() {
+  motionToggle.hidden = !reducedMotion.matches;
+  motionToggle.textContent = motionIsReduced() ? 'Ativar animações' : 'Desativar animações';
+}
+
+motionToggle.addEventListener('click', () => {
+  const enabled = root.classList.toggle('motion-opt-in');
+  try {
+    sessionStorage.setItem('barbetta-motion', enabled ? 'on' : 'off');
+  } catch {
+    // The current page still honors the user's choice.
+  }
+  updateMotionToggle();
+});
+reducedMotion.addEventListener('change', updateMotionToggle);
+updateMotionToggle();
+
+for (const card of cards) {
+  card.style.setProperty('--filter-name', `card-${card.dataset.modelId}`);
+}
+
+function applyFilter(button) {
   const category = button.dataset.filter;
   const showAll = category === 'Todos';
   modelGrid.classList.toggle('filtered', !showAll);
@@ -57,60 +84,66 @@ filters.addEventListener('click', event => {
     if (!card.hidden) visible += 1;
   }
   filterStatus.textContent = visible === 1 ? '1 modelo exibido.' : `${visible} modelos exibidos.`;
-});
-
-const brief = document.querySelector('#brief-form');
-const briefStatus = document.querySelector('#brief-status');
-const projectType = brief.elements.tipo;
-const modelField = document.querySelector('#model-field');
-const modelSelect = brief.elements.modelo;
-
-function updateModelField() {
-  const usingModel = projectType.value === 'modelo';
-  modelField.hidden = !usingModel;
-  modelSelect.disabled = !usingModel;
-  modelSelect.required = usingModel;
 }
 
-projectType.addEventListener('change', updateModelField);
-const selectedModel = new URLSearchParams(window.location.search).get('modelo');
-if (selectedModel && Array.from(modelSelect.options).some(option => option.value === selectedModel)) {
-  projectType.value = 'modelo';
-  modelSelect.value = selectedModel;
-}
-updateModelField();
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button[data-filter]');
+  if (!button || button === requestedFilter) return;
+  requestedFilter = button;
+  filterTransition?.skipTransition();
 
-document.querySelectorAll('[data-project]').forEach(link => {
-  link.addEventListener('click', () => {
-    projectType.value = link.dataset.project;
-    updateModelField();
+  if (motionIsReduced() || !document.startViewTransition) {
+    applyFilter(button);
+    return;
+  }
+
+  root.classList.add('is-filtering');
+  const transition = document.startViewTransition(() => {
+    if (button === requestedFilter) applyFilter(button);
+  });
+  filterTransition = transition;
+  transition.finished.then(() => {
+    if (filterTransition === transition) {
+      root.classList.remove('is-filtering');
+      filterTransition = null;
+    }
   });
 });
 
-brief.addEventListener('submit', event => {
-  event.preventDefault();
-  const fields = new FormData(brief);
-  const summary = [
-    'Briefing de site | Barbetta Sites',
-    '',
-    `Nome: ${fields.get('nome').trim()}`,
-    `Empresa: ${fields.get('empresa').trim()}`,
-    `E-mail: ${fields.get('email').trim()}`,
-    `Tipo de projeto: ${projectType.selectedOptions[0].textContent}`,
-  ];
-  if (!modelSelect.disabled) {
-    summary.push(`Modelo: ${modelSelect.selectedOptions[0].textContent}`);
-  }
-  summary.push('', 'Sobre o projeto', fields.get('projeto').trim());
+const heroArt = document.querySelector('.hero-art');
+const finePointer = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+let sceneFrame = 0;
 
-  const file = new Blob([summary.join('\r\n')], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(file);
-  const download = document.createElement('a');
-  download.href = url;
-  download.download = 'briefing-barbetta-sites.txt';
-  document.body.append(download);
-  download.click();
-  download.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  briefStatus.textContent = 'Download iniciado. Guarde o briefing para compartilhar ao pedir seu orçamento.';
+heroArt.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch' || !finePointer.matches || motionIsReduced()) return;
+  cancelAnimationFrame(sceneFrame);
+  const { clientX, clientY } = event;
+  sceneFrame = requestAnimationFrame(() => {
+    const rect = heroArt.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+    heroArt.style.setProperty('--tilt-x', (2 * x - 1).toFixed(3));
+    heroArt.style.setProperty('--tilt-y', (2 * y - 1).toFixed(3));
+    heroArt.style.setProperty('--light-x', `${100 * x}%`);
+    heroArt.style.setProperty('--light-y', `${100 * y}%`);
+    heroArt.classList.add('is-tracking');
+  });
 });
+
+heroArt.addEventListener('pointerleave', () => {
+  cancelAnimationFrame(sceneFrame);
+  heroArt.style.removeProperty('--tilt-x');
+  heroArt.style.removeProperty('--tilt-y');
+  heroArt.classList.remove('is-tracking');
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-entered');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.08 });
+  document.querySelectorAll('[data-enter]').forEach(element => observer.observe(element));
+}

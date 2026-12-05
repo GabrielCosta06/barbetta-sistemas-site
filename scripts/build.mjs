@@ -5,6 +5,15 @@ const output = new URL('../dist/', import.meta.url);
 const source = new URL('../src/', import.meta.url);
 const categories = ['Todos', ...new Set(models.map(model => model.category))];
 const brand = '<a class="brand" href="#inicio" aria-label="Barbetta Sites, início"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sites</a>';
+const phone = '+55 (19) 99836-8671';
+const whatsapp = message => `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+const contactLink = whatsapp('Olá, Barbetta Sites! Quero conversar sobre um site para a minha empresa.');
+const customLink = whatsapp('Olá, Barbetta Sites! Quero conversar sobre um site 100% personalizado para a minha empresa.');
+const external = 'target="_blank" rel="noopener"';
+const chatIcon = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <path d="M26.6 15.7a10.6 10.6 0 0 1-15.4 9.5l-5.7 1.6 1.5-5.6a10.6 10.6 0 1 1 19.6-5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M12.7 10.7c-.3-.7-.6-.7-.9-.7-.8 0-1.5.8-1.7 1.5-.8 2.8 3 7.3 5.8 8.6 1.3.6 3 .9 3.9.1.4-.3.7-1 .7-1.6 0-.2-.1-.4-.5-.6l-2.1-1.1c-.3-.1-.5-.1-.7.2l-.8.9c-.2.2-.4.2-.8 0-1.4-.6-2.6-1.7-3.3-3-.1-.3-.1-.5.1-.7l.6-.7c.2-.3.3-.5.1-.8l-.4-2.1Z" fill="currentColor"/>
+</svg>`;
 
 function page({ title, description, body, root = '', className = '', script }) {
   return `<!doctype html>
@@ -17,6 +26,8 @@ function page({ title, description, body, root = '', className = '', script }) {
   <title>${title}</title>
   <link rel="icon" href="${root}assets/marca.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${root}${className === 'demo' ? 'demo.css' : 'site.css'}">
+  <link rel="stylesheet" href="${root}transitions.css">
+  <script src="${root}navigation.js" blocking="render"></script>
   <script src="${root}${script}" defer></script>
 </head>
 <body class="${className}">
@@ -27,6 +38,10 @@ ${body}
 
 function heroArtwork() {
   return `<div class="hero-art" aria-hidden="true">
+    <div class="hero-orbit hero-orbit-wide"></div>
+    <div class="hero-orbit hero-orbit-tall"></div>
+    <div class="hero-light"></div>
+    <div class="hero-stage">
     <span class="spark">✦</span>
     <div class="browser browser-main">
       <div class="browser-bar"><i></i><i></i><i></i></div>
@@ -44,11 +59,12 @@ function heroArtwork() {
         <img src="assets/concreto.jpg" alt="" width="768" height="342">
       </div>
     </div>
+    </div>
   </div>`;
 }
 
 function projectArtwork() {
-  return `<div class="custom-art" aria-hidden="true">
+  return `<div class="custom-art" aria-hidden="true" data-enter>
     <div class="wire-window"></div>
     <div class="wire-window"></div>
     <div class="wire-window">
@@ -59,7 +75,7 @@ function projectArtwork() {
 }
 
 function modelCard(model) {
-  return `<article class="model-card" data-category="${model.category}">
+  return `<article class="model-card" data-model-id="${model.id}" data-category="${model.category}">
     <a class="card-link" href="modelos/${model.id}/index.html" aria-label="Ver demonstração de ${model.brand}">
       <div class="card-preview theme-${model.theme}" aria-hidden="true">
         <div class="mini-nav"><strong>${model.brand}</strong><span>${model.nav} &nbsp;&nbsp; ${model.aboutNav}</span></div>
@@ -92,24 +108,25 @@ function homepage() {
       <a href="#modelos">Modelos</a>
       <a href="#sob-medida">Sob medida</a>
     </nav>
-    <a class="button button-outline header-action" href="#orcamento">Pedir orçamento</a>
+    <a class="button button-outline header-action" href="${contactLink}" ${external}>Chamar no WhatsApp</a>
   </div>
 </header>
 <main id="conteudo">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title">Seu negócio<br class="hero-break"> merece um site<br class="hero-break"> <em>à altura.</em></h1>
+      <h1 id="hero-title"><span>Seu negócio</span> <span>merece um site</span> <em>à altura.</em></h1>
       <p>Sites profissionais para empresas de todos os tamanhos. Escolha um modelo ou crie seu site sob medida.</p>
       <div class="actions">
         <a class="button button-primary" href="#modelos">Explorar modelos</a>
         <a class="button button-outline" href="#sob-medida">Criar do zero</a>
       </div>
+      <button class="motion-toggle" type="button" hidden>Ativar animações</button>
     </div>
     ${heroArtwork()}
   </section>
   <section class="catalog" id="modelos" aria-labelledby="catalog-title">
     <div class="wrap">
-      <div class="section-intro">
+      <div class="section-intro" data-enter>
         <h2 id="catalog-title">Encontre seu ponto de partida.</h2>
         <p>Explore cinco demonstrações e escolha um modelo para adaptar à sua marca, ao seu conteúdo e ao seu negócio.</p>
       </div>
@@ -122,7 +139,7 @@ function homepage() {
   </section>
   <section class="custom" id="sob-medida" aria-labelledby="custom-title">
     <div class="wrap custom-layout">
-      <div class="custom-copy">
+      <div class="custom-copy" data-enter>
         <h2 id="custom-title">Seu site, <em>do zero.</em></h2>
         <p>Um projeto 100% personalizado para a sua empresa. Definimos juntos o que o site precisa fazer e desenhamos cada página para a sua marca.</p>
         <ul class="deliverables">
@@ -130,37 +147,21 @@ function homepage() {
           <li>Design para a sua marca</li>
           <li>Desenvolvimento responsivo</li>
         </ul>
-        <a class="button button-primary" href="#orcamento" data-project="sob-medida">Começar meu projeto</a>
+        <a class="button button-primary" href="${customLink}" ${external}>Pedir um site sob medida</a>
       </div>
       ${projectArtwork()}
     </div>
   </section>
   <section class="contact" id="orcamento" aria-labelledby="contact-title">
-    <div class="wrap contact-layout">
+    <div class="wrap contact-layout" data-enter>
       <div class="section-intro">
         <h2 id="contact-title">Vamos criar <em>seu site?</em></h2>
-        <p>Conte o que a sua empresa precisa. Você poderá baixar o briefing preenchido para compartilhar ao pedir um orçamento.</p>
+        <p>Me chama no WhatsApp e me conta o que a sua empresa precisa. A gente pode adaptar um dos modelos ou criar seu site do zero.</p>
       </div>
-      <form class="brief-form" id="brief-form">
-        <div class="form-fields">
-          <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required maxlength="100"></label>
-          <label>Empresa<input name="empresa" autocomplete="organization" placeholder="Nome da empresa" required maxlength="120"></label>
-          <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nome@empresa.com" required maxlength="160"></label>
-          <label>Tipo de projeto<select name="tipo" required>
-            <option value="">Selecione uma opção</option>
-            <option value="modelo">Personalizar um modelo</option>
-            <option value="sob-medida">Criar um site do zero</option>
-            <option value="indefinido">Ainda estou decidindo</option>
-          </select></label>
-          <label class="full-width" id="model-field" hidden>Modelo<select name="modelo" disabled>
-            <option value="">Selecione um modelo</option>
-            ${models.map(model => `<option value="${model.id}">${model.brand} · ${model.category}</option>`).join('')}
-          </select></label>
-          <label class="full-width">Conte sobre seu projeto<textarea name="projeto" rows="4" placeholder="Descreva seu negócio e o que você espera do site." required maxlength="3000"></textarea></label>
-        </div>
-        <button class="button button-primary" type="submit">Baixar briefing</button>
-        <p class="form-status" id="brief-status" role="status"></p>
-      </form>
+      <a class="whatsapp-card" href="${contactLink}" ${external}>
+        <span class="whatsapp-icon">${chatIcon}</span>
+        <span class="whatsapp-details"><span>Chamar no WhatsApp</span><strong>${phone}</strong></span>
+      </a>
     </div>
   </section>
 </main>
@@ -168,7 +169,7 @@ function homepage() {
   <div class="wrap footer-layout">
     ${brand}
     <p>Sites profissionais para empresas.</p>
-    <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#orcamento">Orçamento</a></nav>
+    <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#orcamento">Contato</a></nav>
   </div>
 </footer>`,
   });
@@ -176,7 +177,7 @@ function homepage() {
 
 function demoPage(model) {
   const catalog = '../../index.html';
-  const quote = `${catalog}?modelo=${model.id}#orcamento`;
+  const quote = whatsapp(`Olá, Barbetta Sites! Gostei do modelo ${model.brand} e quero adaptá-lo para a minha empresa.`);
   return page({
     title: `${model.brand} | Demonstração Barbetta Sites`,
     description: `Demonstração de site para ${model.category.toLowerCase()} desenvolvida pela Barbetta Sites.`,
@@ -189,7 +190,7 @@ function demoPage(model) {
   <div class="container sample-layout">
     <a href="${catalog}#modelos">Voltar aos modelos</a>
     <span>Demonstração Barbetta Sites</span>
-    <a class="sample-cta" href="${quote}">Quero este modelo</a>
+    <a class="sample-cta" href="${quote}" ${external}>Quero este modelo</a>
   </div>
 </div>
 <div class="theme theme-${model.theme}">
@@ -208,7 +209,7 @@ function demoPage(model) {
           <p>${model.intro}</p>
           <a class="demo-button" href="#explorar">${model.call}</a>
         </div>
-        <img class="demo-hero-image" src="../../assets/${model.image}" alt="${model.alt}" width="768" height="341" fetchpriority="high">
+        <img class="demo-hero-image" src="../../assets/${model.image}" alt="${model.alt}" width="768" height="341" fetchpriority="high" data-portal-image>
       </div>
     </section>
     <section class="demo-content" id="explorar">
@@ -238,7 +239,7 @@ function demoPage(model) {
       </div>
     </section>
   </main>
-  <footer class="demo-footer"><div class="container"><span>${model.brand} · Marca fictícia</span><a href="${quote}">Adaptar este modelo para minha empresa</a></div></footer>
+  <footer class="demo-footer"><div class="container"><span>${model.brand} · Marca fictícia</span><a href="${quote}" ${external}>Pedir este modelo no WhatsApp</a></div></footer>
 </div>`,
   });
 }
