@@ -87,6 +87,20 @@ filters.addEventListener('click', event => {
   });
 });
 
+const comparison = document.querySelector('[data-comparison]');
+const comparisonRange = comparison.querySelector('.comparison-range');
+
+function updateComparison() {
+  const original = comparisonRange.valueAsNumber;
+  comparison.style.setProperty('--comparison-position', original);
+  comparison.dataset.reveal = original === 0 ? 'personalized' : original === 100 ? 'original' : 'both';
+  comparisonRange.setAttribute('aria-valuetext', `${original}% do modelo original e ${100 - original}% da versão personalizada`);
+}
+
+updateComparison();
+comparisonRange.hidden = false;
+comparisonRange.addEventListener('input', updateComparison);
+
 const heroArt = document.querySelector('.hero-art');
 const finePointer = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
 let sceneFrame = 0;

@@ -4,6 +4,7 @@ import { models } from './modelos.mjs';
 const output = new URL('../dist/', import.meta.url);
 const source = new URL('../src/', import.meta.url);
 const categories = ['Todos', ...new Set(models.map(model => model.category))];
+const restaurant = models.find(model => model.id === 'terra-e-brasa');
 const brand = '<a class="brand" href="#inicio" aria-label="Barbetta Sites, início"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sites</a>';
 const phone = '+55 (19) 99836-8671';
 const whatsapp = message => `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
@@ -92,6 +93,97 @@ function modelCard(model) {
   </article>`;
 }
 
+function identitySample({ brand, title, nav, aboutNav, call, image }, version) {
+  return `<div class="identity-sample identity-${version}" aria-hidden="true">
+    <div class="identity-nav"><strong>${brand}</strong><span>${nav} &nbsp; ${aboutNav}</span></div>
+    <div class="identity-content">
+      <img src="assets/${image}" alt="" width="768" height="341" loading="lazy">
+      <div class="identity-copy"><span>${title}</span><small>${call}</small></div>
+    </div>
+  </div>`;
+}
+
+function comparison() {
+  const personalized = {
+    ...restaurant,
+    brand: 'Sal & Lenha',
+    title: 'Da lenha à mesa.',
+  };
+  return `<section class="comparison" id="personalizacao" aria-labelledby="comparison-title">
+    <div class="wrap comparison-layout">
+      <div class="section-intro" data-enter>
+        <h2 id="comparison-title">Um modelo, <em>duas identidades.</em></h2>
+        <p id="comparison-help">Arraste o divisor ou use as setas do teclado para ver duas versões do modelo de gastronomia.</p>
+        <a class="button button-outline" href="#opcoes">Comparar opções de criação</a>
+      </div>
+      <figure class="comparison-figure">
+        <figcaption class="comparison-labels">
+          <span><strong>Antes</strong> ${restaurant.brand}</span>
+          <span><strong>Depois</strong> ${personalized.brand}</span>
+        </figcaption>
+        <div class="comparison-stage" data-comparison>
+          ${identitySample(personalized, 'personalized')}
+          ${identitySample(restaurant, 'original')}
+          <div class="comparison-divider" aria-hidden="true"><span class="comparison-grip"></span></div>
+          <input class="comparison-range" type="range" min="0" max="100" value="50"
+            aria-label="Comparar modelo original e versão personalizada"
+            aria-describedby="comparison-help" hidden>
+        </div>
+      </figure>
+    </div>
+  </section>`;
+}
+
+function projectOptions() {
+  return `<section class="project-options" id="opcoes" aria-labelledby="options-title">
+    <div class="wrap">
+      <div class="section-intro" data-enter>
+        <h2 id="options-title">Modelo ou site sob medida?</h2>
+        <p>Escolha o caminho que atende ao que sua empresa precisa publicar.</p>
+      </div>
+      <div class="choice-grid">
+        <article class="choice">
+          <h3>Adaptar um modelo</h3>
+          <p>Escolha esta opção quando um dos modelos já tem as seções de que você precisa. Adaptamos as cores, as imagens e o conteúdo à sua marca.</p>
+          <p class="choice-example"><strong>Exemplo</strong> Um restaurante que quer apresentar o cardápio, os horários e como reservar.</p>
+          <a class="button button-outline" href="#modelos">Ver os cinco modelos</a>
+        </article>
+        <article class="choice">
+          <h3>Criar um site do zero</h3>
+          <p>Escolha esta opção quando o site pede páginas, navegação ou recursos específicos. A estrutura parte das necessidades da sua empresa.</p>
+          <p class="choice-example"><strong>Exemplo</strong> Uma indústria que precisa organizar produtos por linha e receber pedidos de cotação.</p>
+          <a class="button button-primary" href="#sob-medida">Entender o projeto sob medida</a>
+        </article>
+      </div>
+    </div>
+  </section>`;
+}
+
+function processSteps() {
+  return `<section class="process" id="como-funciona" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-intro" data-enter>
+        <h2 id="process-title">Como funciona a contratação</h2>
+        <p>O caminho da primeira conversa até o site no ar.</p>
+      </div>
+      <ol class="process-steps">
+        <li>
+          <h3><a href="${contactLink}" ${external}>Conversa no WhatsApp</a></h3>
+          <p>Conte sobre sua empresa e o que o site precisa fazer. Se gostou de um modelo, diga qual.</p>
+        </li>
+        <li>
+          <h3>Proposta</h3>
+          <p>Você recebe uma proposta com as páginas, os recursos, o valor e o prazo para revisar antes de aprovar.</p>
+        </li>
+        <li>
+          <h3>Criação</h3>
+          <p>Com a proposta aprovada, criamos o site e enviamos uma prévia para sua revisão antes de publicar.</p>
+        </li>
+      </ol>
+    </div>
+  </section>`;
+}
+
 function homepage() {
   return page({
     title: 'Barbetta Sites | Sites profissionais para empresas',
@@ -107,6 +199,7 @@ function homepage() {
       <a href="#inicio" aria-current="location">Início</a>
       <a href="#modelos">Modelos</a>
       <a href="#sob-medida">Sob medida</a>
+      <a href="#como-funciona">Como funciona</a>
     </nav>
     <a class="button button-outline header-action" href="${contactLink}" ${external}>Chamar no WhatsApp</a>
   </div>
@@ -135,8 +228,11 @@ function homepage() {
       </div>
       <p class="visually-hidden" id="filter-status" role="status"></p>
       <div class="model-grid">${models.map(modelCard).join('')}</div>
+      <a class="text-link catalog-link" href="#personalizacao">Ver um modelo personalizado</a>
     </div>
   </section>
+  ${comparison()}
+  ${projectOptions()}
   <section class="custom" id="sob-medida" aria-labelledby="custom-title">
     <div class="wrap custom-layout">
       <div class="custom-copy" data-enter>
@@ -152,6 +248,7 @@ function homepage() {
       ${projectArtwork()}
     </div>
   </section>
+  ${processSteps()}
   <section class="contact" id="orcamento" aria-labelledby="contact-title">
     <div class="wrap contact-layout" data-enter>
       <div class="section-intro">
@@ -169,7 +266,7 @@ function homepage() {
   <div class="wrap footer-layout">
     ${brand}
     <p>Sites profissionais para empresas.</p>
-    <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#orcamento">Contato</a></nav>
+    <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#como-funciona">Como funciona</a><a href="#orcamento">Contato</a></nav>
     <button class="motion-toggle" type="button" hidden>Ativar animações</button>
   </div>
 </footer>`,
