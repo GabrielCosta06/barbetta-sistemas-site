@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração de site para gastronomia desenvolvida pela Barbetta Sites.">
+  <meta name="theme-color" content="#090c17">
+  <title>Terra & Brasa | Demonstração Barbetta Sites</title>
+  <link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../demo.css">
+  <script src="../../demo.js" defer></script>
+</head>
+<body class="demo">
+
+<a class="demo-skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="sample-bar">
+  <div class="container sample-layout">
+    <a href="../../index.html#modelos">Voltar aos modelos</a>
+    <span>Demonstração Barbetta Sites</span>
+    <a class="sample-cta" href="../../index.html?modelo=terra-e-brasa#orcamento">Quero este modelo</a>
+  </div>
+</div>
+<div class="theme theme-terra">
+  <header class="demo-header" id="inicio">
+    <div class="container demo-nav">
+      <a class="demo-brand" href="#inicio">Terra & Brasa</a>
+      <nav aria-label="Navegação da demonstração"><a href="#explorar">Cardápio</a><a href="#sobre">A casa</a></nav>
+      <a class="demo-button compact" href="#simular">Simular reserva</a>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="demo-hero" aria-labelledby="demo-title">
+      <div class="container demo-hero-layout">
+        <div class="demo-hero-copy">
+          <h1 id="demo-title">Cozinha de fogo e origem.</h1>
+          <p>Cortes na brasa, vegetais da estação e receitas que deixam o ingrediente falar.</p>
+          <a class="demo-button" href="#explorar">Ver cardápio</a>
+        </div>
+        <img class="demo-hero-image" src="../../assets/terra-brasa.jpg" alt="Carne na brasa com legumes e alecrim em prato de cerâmica escura" width="768" height="341" fetchpriority="high">
+      </div>
+    </section>
+    <section class="demo-content" id="explorar">
+      <div class="container">
+        <h2>Do fogo à mesa</h2>
+        <p class="section-description">Um cardápio curto, com ingredientes que mudam junto com a estação.</p>
+        <div class="feature-grid">
+          <article class="feature">
+            
+            <div class="feature-copy"><h3>Abóbora na brasa</h3><p>Com coalhada, mel e sementes tostadas.</p><strong>R$ 38</strong></div>
+          </article><article class="feature">
+            
+            <div class="feature-copy"><h3>Corte da casa</h3><p>Carne na brasa, legumes assados e molho de ervas.</p><strong>R$ 89</strong></div>
+          </article><article class="feature">
+            
+            <div class="feature-copy"><h3>Banana assada</h3><p>Com doce de leite e crocante de castanhas.</p><strong>R$ 29</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="demo-about" id="sobre">
+      <div class="container"><h2>Fogo aceso, mesa posta.</h2><p>O Terra & Brasa imagina um restaurante de cozinha aberta, com pratos para dividir e uma mesa que convida a ficar mais um pouco.</p></div>
+    </section>
+    <section class="demo-contact" id="simular" aria-labelledby="demo-contact-title">
+      <div class="container demo-contact-layout">
+        <div><h2 id="demo-contact-title">Simular reserva</h2><p>Este formulário faz parte da demonstração. Use dados fictícios para testar.</p></div>
+        <form class="demo-form" data-confirmation="Reserva simulada. Nenhuma mesa foi reservada.">
+          <label>Nome fictício<input name="nome" placeholder="Ex.: Ana" required maxlength="80"></label>
+          <label>Pessoas na mesa<select name="opcao" required><option value="">Selecione uma opção</option><option>2 pessoas</option><option>3 pessoas</option><option>4 pessoas</option><option>5 ou mais pessoas</option></select></label>
+          <button class="demo-button" type="submit">Concluir simulação</button>
+          <p id="demo-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="demo-footer"><div class="container"><span>Terra & Brasa · Marca fictícia</span><a href="../../index.html?modelo=terra-e-brasa#orcamento">Adaptar este modelo para minha empresa</a></div></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração de site para saúde desenvolvida pela Barbetta Sites.">
+  <meta name="theme-color" content="#090c17">
+  <title>Clínica Horizonte | Demonstração Barbetta Sites</title>
+  <link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../demo.css">
+  <script src="../../demo.js" defer></script>
+</head>
+<body class="demo">
+
+<a class="demo-skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="sample-bar">
+  <div class="container sample-layout">
+    <a href="../../index.html#modelos">Voltar aos modelos</a>
+    <span>Demonstração Barbetta Sites</span>
+    <a class="sample-cta" href="../../index.html?modelo=clinica-horizonte#orcamento">Quero este modelo</a>
+  </div>
+</div>
+<div class="theme theme-saude">
+  <header class="demo-header" id="inicio">
+    <div class="container demo-nav">
+      <a class="demo-brand" href="#inicio">Clínica Horizonte</a>
+      <nav aria-label="Navegação da demonstração"><a href="#explorar">Especialidades</a><a href="#sobre">A clínica</a></nav>
+      <a class="demo-button compact" href="#simular">Simular agendamento</a>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="demo-hero" aria-labelledby="demo-title">
+      <div class="container demo-hero-layout">
+        <div class="demo-hero-copy">
+          <h1 id="demo-title">Cuidado integral para a sua saúde.</h1>
+          <p>Um espaço de escuta e acolhimento para acompanhar a sua saúde em cada fase da vida.</p>
+          <a class="demo-button" href="#explorar">Ver especialidades</a>
+        </div>
+        <img class="demo-hero-image" src="../../assets/horizonte.jpg" alt="Médica de jaleco branco em um consultório iluminado" width="768" height="341" fetchpriority="high">
+      </div>
+    </section>
+    <section class="demo-content" id="explorar">
+      <div class="container">
+        <h2>Escolha uma especialidade</h2>
+        <p class="section-description">Encontre o tipo de atendimento que você procura.</p>
+        <div class="feature-grid">
+          <article class="feature">
+            
+            <div class="feature-copy"><h3>Clínica geral</h3><p>Consultas de rotina, prevenção e encaminhamento para especialistas.</p></div>
+          </article><article class="feature">
+            
+            <div class="feature-copy"><h3>Nutrição</h3><p>Acompanhamento nutricional com foco nos hábitos do dia a dia.</p></div>
+          </article><article class="feature">
+            
+            <div class="feature-copy"><h3>Fisioterapia</h3><p>Avaliação e acompanhamento para mobilidade e reabilitação.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="demo-about" id="sobre">
+      <div class="container"><h2>Tempo para conversar.</h2><p>A Clínica Horizonte é um exemplo de como apresentar uma equipe de saúde, suas especialidades e uma jornada de agendamento em um só lugar.</p></div>
+    </section>
+    <section class="demo-contact" id="simular" aria-labelledby="demo-contact-title">
+      <div class="container demo-contact-layout">
+        <div><h2 id="demo-contact-title">Simular agendamento</h2><p>Este formulário faz parte da demonstração. Use dados fictícios para testar.</p></div>
+        <form class="demo-form" data-confirmation="Agendamento simulado. Nenhuma consulta foi marcada.">
+          <label>Nome fictício<input name="nome" placeholder="Ex.: Ana" required maxlength="80"></label>
+          <label>Especialidade<select name="opcao" required><option value="">Selecione uma opção</option><option>Clínica geral</option><option>Nutrição</option><option>Fisioterapia</option></select></label>
+          <button class="demo-button" type="submit">Concluir simulação</button>
+          <p id="demo-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="demo-footer"><div class="container"><span>Clínica Horizonte · Marca fictícia</span><a href="../../index.html?modelo=clinica-horizonte#orcamento">Adaptar este modelo para minha empresa</a></div></footer>
+</div>
+</body>
+</html>

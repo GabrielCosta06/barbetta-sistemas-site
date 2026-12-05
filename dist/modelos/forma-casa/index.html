@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração de site para lojas desenvolvida pela Barbetta Sites.">
+  <meta name="theme-color" content="#090c17">
+  <title>Forma Casa | Demonstração Barbetta Sites</title>
+  <link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../demo.css">
+  <script src="../../demo.js" defer></script>
+</head>
+<body class="demo">
+
+<a class="demo-skip" href="#conteudo">Ir para o conteúdo</a>
+<div class="sample-bar">
+  <div class="container sample-layout">
+    <a href="../../index.html#modelos">Voltar aos modelos</a>
+    <span>Demonstração Barbetta Sites</span>
+    <a class="sample-cta" href="../../index.html?modelo=forma-casa#orcamento">Quero este modelo</a>
+  </div>
+</div>
+<div class="theme theme-forma">
+  <header class="demo-header" id="inicio">
+    <div class="container demo-nav">
+      <a class="demo-brand" href="#inicio">Forma Casa</a>
+      <nav aria-label="Navegação da demonstração"><a href="#explorar">Coleção</a><a href="#sobre">Sobre a marca</a></nav>
+      <a class="demo-button compact" href="#simular">Simular pedido</a>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="demo-hero" aria-labelledby="demo-title">
+      <div class="container demo-hero-layout">
+        <div class="demo-hero-copy">
+          <h1 id="demo-title">Design autoral para a sua casa.</h1>
+          <p>Madeira, tecidos naturais e formas pensadas para acompanhar o seu dia a dia.</p>
+          <a class="demo-button" href="#explorar">Conhecer a coleção</a>
+        </div>
+        <img class="demo-hero-image" src="../../assets/forma-casa.jpg" alt="Poltrona de madeira e linho em sala moderna iluminada pelo sol" width="768" height="341" fetchpriority="high">
+      </div>
+    </section>
+    <section class="demo-content" id="explorar">
+      <div class="container">
+        <h2>Coleção Essencial</h2>
+        <p class="section-description">Duas peças para compor um canto de descanso.</p>
+        <div class="feature-grid two-items">
+          <article class="feature">
+            <img src="../../assets/forma-casa.jpg" alt="Poltrona Serena de madeira e linho" width="768" height="341" loading="lazy">
+            <div class="feature-copy"><h3>Poltrona Serena</h3><p>Estrutura em carvalho com estofado em linho natural.</p><strong>R$ 2.490</strong></div>
+          </article><article class="feature">
+            <img src="../../assets/forma-casa.jpg" alt="Mesa lateral Lume ao lado da poltrona" width="768" height="341" loading="lazy">
+            <div class="feature-copy"><h3>Mesa Lume</h3><p>Mesa lateral em madeira, com tampo redondo.</p><strong>R$ 780</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="demo-about" id="sobre">
+      <div class="container"><h2>Materiais que fazem parte da casa.</h2><p>Forma Casa é uma marca fictícia de mobiliário. O modelo foi pensado para apresentar coleções, materiais e o caminho de compra de uma loja.</p></div>
+    </section>
+    <section class="demo-contact" id="simular" aria-labelledby="demo-contact-title">
+      <div class="container demo-contact-layout">
+        <div><h2 id="demo-contact-title">Simular pedido</h2><p>Este formulário faz parte da demonstração. Use dados fictícios para testar.</p></div>
+        <form class="demo-form" data-confirmation="Pedido simulado. Nenhuma cobrança ou compra foi realizada.">
+          <label>Nome fictício<input name="nome" placeholder="Ex.: Ana" required maxlength="80"></label>
+          <label>Peça de interesse<select name="opcao" required><option value="">Selecione uma opção</option><option>Poltrona Serena</option><option>Mesa Lume</option></select></label>
+          <button class="demo-button" type="submit">Concluir simulação</button>
+          <p id="demo-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="demo-footer"><div class="container"><span>Forma Casa · Marca fictícia</span><a href="../../index.html?modelo=forma-casa#orcamento">Adaptar este modelo para minha empresa</a></div></footer>
+</div>
+</body>
+</html>
