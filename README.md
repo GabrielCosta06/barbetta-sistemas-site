@@ -10,8 +10,16 @@ Site institucional com catálogo de cinco demonstrações e uma apresentação d
 
 O conteúdo dos modelos fica em `scripts/modelos.mjs`. A estrutura das páginas fica em `scripts/build.mjs`. Estilos, scripts do navegador e imagens estão em `src/`.
 
+As páginas por setor e os escopos comerciais são definidos em `scripts/marketing.mjs`. O catálogo aponta para a prévia compartilhável e o comparador de modelos. O build gera também o sitemap e os metadados de compartilhamento.
+
 ## Contato
 
 Os links comerciais abrem o WhatsApp no número configurado em `scripts/build.mjs`. A mensagem inicial acompanha o contexto da página, como o nome do modelo ou o pedido de site sob medida.
+
+Quando o domínio próprio estiver conectado e verificado, ajuste `site.origin` em `scripts/marketing.mjs`. Preencha `site.email` com um endereço comercial ativo. Reconstrua e publique para atualizar os links canônicos, o sitemap e os contatos exibidos.
+
+## Portfólio
+
+Registre em `clientProjects` os trabalhos autorizados para publicação, com nome, pedido, solução, resultado e link. Use resultados que possam ser confirmados. As demonstrações do catálogo têm inscrições próprias como exemplos fictícios.
 
 As animações contínuas rodam enquanto suas seções estão visíveis. O controle de pausa respeita a preferência inicial de movimento reduzido e guarda a escolha na sessão do navegador. A transição de imagem entre as páginas usa a API View Transition quando o navegador oferece suporte.

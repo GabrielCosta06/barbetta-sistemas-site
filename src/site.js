@@ -5,11 +5,13 @@ const navLinks = document.querySelectorAll('.site-nav a');
 function closeMenu() {
   menu.setAttribute('aria-expanded', 'false');
   siteHeader.classList.remove('menu-open');
+  updateContactShortcut();
 }
 
 menu.addEventListener('click', () => {
   const open = siteHeader.classList.toggle('menu-open');
   menu.setAttribute('aria-expanded', String(open));
+  updateContactShortcut();
 });
 
 siteHeader.addEventListener('keydown', event => {
@@ -34,6 +36,30 @@ function updateNavigation() {
 
 window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
+
+const floatingContact = document.querySelector('.floating-contact');
+const mobileContact = window.matchMedia('(max-width: 760px)');
+const heroSection = document.querySelector('.hero');
+const shortcutObstacles = document.querySelectorAll('.catalog-filters, .comparison, .contact, .site-footer');
+
+function updateContactShortcut() {
+  const heroPassed = heroSection.getBoundingClientRect().bottom <= 0;
+  const obstructsContent = Array.from(shortcutObstacles).some(section => {
+    const { top, bottom } = section.getBoundingClientRect();
+    return top < innerHeight && bottom > 0;
+  });
+  floatingContact.hidden = !mobileContact.matches || !heroPassed || obstructsContent || siteHeader.classList.contains('menu-open');
+}
+
+if ('IntersectionObserver' in window) {
+  const shortcutObserver = new IntersectionObserver(updateContactShortcut);
+  shortcutObserver.observe(heroSection);
+  shortcutObstacles.forEach(section => shortcutObserver.observe(section));
+} else {
+  window.addEventListener('scroll', updateContactShortcut, { passive: true });
+}
+mobileContact.addEventListener('change', updateContactShortcut);
+updateContactShortcut();
 
 const filters = document.querySelector('.catalog-filters');
 const modelGrid = document.querySelector('.model-grid');

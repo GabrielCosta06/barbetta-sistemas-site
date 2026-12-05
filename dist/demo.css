@@ -141,6 +141,13 @@ button { cursor: pointer; }
 .scope-features li::marker { color: #c4a7ff; }
 .scope-link { display: inline-flex; align-items: center; padding: .54rem .85rem; min-height: 2.6rem; border: 1px solid #a48ad7; border-radius: .45rem; color: #f0e3ff; font-weight: 680; }
 .scope-link:hover { background: #33274e; }
+.scope-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.scope-text-link { color: #d9bfff; text-decoration: underline; text-underline-offset: .2em; font-weight: 660; }
+.demo-scope .share-button {
+  cursor: pointer; padding: .5rem .75rem; border: 1px solid #73628f; border-radius: .45rem;
+  color: #eee4fc; background: #1c1934; font-weight: 670;
+}
+.demo-scope .share-button:hover { border-color: #ba96f5; }
 .scope-details { display: grid; gap: .8rem; margin: 0; }
 .scope-details > div { padding: .95rem 1.15rem; border: 1px solid #483b64; border-radius: .62rem; background: #1a1932; }
 .scope-details dt { color: #ebdefe; font-weight: 730; }

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://barbetta-sites.gabriexop.chatgpt.site/sitemap.xml

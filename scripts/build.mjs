@@ -1,8 +1,11 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { goals, models } from './modelos.mjs';
+import { clientProjects, offers, sectors, site } from './marketing.mjs';
+import { escapeHtml, external, modelsComparisonPage, portfolioPage, previewPage, sectorPage, shareControl } from './paginas.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const source = new URL('../src/', import.meta.url);
+const assetNames = new Set(await readdir(new URL('assets/', source)));
 const categories = [...new Set(models.map(model => model.category))];
 const restaurant = models.find(model => model.id === 'terra-e-brasa');
 const brand = '<a class="brand" href="#inicio" aria-label="Barbetta Sites, início"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sites</a>';
@@ -11,26 +14,51 @@ const whatsapp = message => `https://wa.me/${phone.replace(/\D/g, '')}?text=${en
 const contactLink = whatsapp('Olá, Barbetta Sites! Quero conversar sobre um site para a minha empresa.');
 const customLink = whatsapp('Olá, Barbetta Sites! Quero conversar sobre um site 100% personalizado para a minha empresa.');
 const faqLink = whatsapp('Olá, Barbetta Sites! Tenho uma dúvida antes de contratar um site.');
-const external = 'target="_blank" rel="noopener"';
+const sectorRequest = whatsapp('Olá, Barbetta Sites! Quero sugerir um modelo para o seguinte setor: ');
 const chatIcon = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
   <path d="M26.6 15.7a10.6 10.6 0 0 1-15.4 9.5l-5.7 1.6 1.5-5.6a10.6 10.6 0 1 1 19.6-5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
   <path d="M12.7 10.7c-.3-.7-.6-.7-.9-.7-.8 0-1.5.8-1.7 1.5-.8 2.8 3 7.3 5.8 8.6 1.3.6 3 .9 3.9.1.4-.3.7-1 .7-1.6 0-.2-.1-.4-.5-.6l-2.1-1.1c-.3-.1-.5-.1-.7.2l-.8.9c-.2.2-.4.2-.8 0-1.4-.6-2.6-1.7-3.3-3-.1-.3-.1-.5.1-.7l.6-.7c.2-.3.3-.5.1-.8l-.4-2.1Z" fill="currentColor"/>
 </svg>`;
 
-function page({ title, description, body, root = '', className = '', script }) {
+function photo(file, { root = '', alt = '', sizes = '90vw', priority = false, eager = false, className = '', portal = false } = {}) {
+  const stem = file.replace(/\.[^.]+$/, '');
+  const src = `${root}assets/`;
+  const variants = [384, 576, 768].filter(width => assetNames.has(`${stem}-${width}.webp`));
+  const responsive = variants.length > 0;
+  const srcset = responsive ? ` srcset="${variants.map(width => `${src}${stem}-${width}.webp ${width}w`).join(', ')}" sizes="${sizes}"` : '';
+  return `<img src="${src}${responsive ? `${stem}-${variants.at(-1)}.webp` : file}"${srcset} alt="${escapeHtml(alt)}" width="768" height="${stem === 'concreto' ? 342 : 341}"${className ? ` class="${className}"` : ''}${portal ? ' data-portal-image' : ''}${priority ? ' fetchpriority="high"' : eager ? '' : ' loading="lazy"'} decoding="async">`;
+}
+
+function page({ title, description, body, root = '', className = '', script, pathname = '/', image = '/assets/share/barbetta.jpg', sharing = false, noindex = false }) {
+  const canonical = escapeHtml(new URL(pathname, site.origin).href);
+  const cover = escapeHtml(new URL(image, site.origin).href);
+  const safeTitle = escapeHtml(title);
+  const safeDescription = escapeHtml(description);
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${description}">
+  <meta name="description" content="${safeDescription}">
   <meta name="theme-color" content="#090c17">
-  <title>${title}</title>
+  <title>${safeTitle}</title>
+  <link rel="canonical" href="${canonical}">${noindex ? '\n  <meta name="robots" content="noindex,follow">' : ''}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Barbetta Sites">
+  <meta property="og:title" content="${safeTitle}">
+  <meta property="og:description" content="${safeDescription}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${cover}">
+  <meta property="og:image:alt" content="${safeTitle}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${root}assets/marca.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${root}${className === 'demo' ? 'demo.css' : 'site.css'}">
-  <link rel="stylesheet" href="${root}transitions.css">
+  <link rel="stylesheet" href="${root}transitions.css">${sharing ? `\n  <link rel="stylesheet" href="${root}share.css">` : ''}
   <script src="${root}navigation.js" blocking="render"></script>
-  <script src="${root}${script}" defer></script>
+  ${script ? `<script src="${root}${script}" defer></script>` : ''}${sharing ? `\n  <script src="${root}share.js" defer></script>` : ''}
 </head>
 <body class="${className}">
 ${body}
@@ -48,7 +76,7 @@ function heroArtwork() {
     <div class="browser browser-main">
       <div class="browser-bar"><i></i><i></i><i></i></div>
       <div class="browser-scene">
-        <img src="assets/vertice.jpg" alt="" width="768" height="341" fetchpriority="high">
+        ${photo('vertice.jpg', { sizes: '(max-width: 760px) 78vw, 41vw', priority: true })}
         <div class="mock-header"><i></i><span><i></i><i></i><i></i></span></div>
         <div class="mock-lines"><i></i><i></i><i></i></div>
       </div>
@@ -58,7 +86,7 @@ function heroArtwork() {
       <div class="browser-scene">
         <div class="mock-header"><i></i><span><i></i><i></i><i></i></span></div>
         <div class="mock-lines"><i></i><i></i><i></i></div>
-        <img src="assets/concreto.jpg" alt="" width="768" height="342">
+        ${photo('concreto.jpg', { sizes: '190px', eager: true })}
       </div>
     </div>
     </div>
@@ -82,7 +110,7 @@ function modelCard(model) {
       <div class="card-preview theme-${model.theme}" aria-hidden="true">
         <div class="mini-nav"><strong>${model.brand}</strong><span>${model.nav} &nbsp;&nbsp; ${model.aboutNav}</span></div>
         <div class="mini-hero">
-          <img src="assets/${model.image}" alt="" width="768" height="341" loading="lazy">
+          ${photo(model.image, { sizes: '(max-width: 520px) 90vw, (max-width: 1050px) 44vw, 34vw' })}
           <div class="mini-copy"><span>${model.title}</span><small>${model.call}</small></div>
         </div>
       </div>
@@ -108,7 +136,7 @@ function identitySample({ brand, title, nav, aboutNav, call, image }, version) {
   return `<div class="identity-sample identity-${version}" aria-hidden="true">
     <div class="identity-nav"><strong>${brand}</strong><span>${nav} &nbsp; ${aboutNav}</span></div>
     <div class="identity-content">
-      <img src="assets/${image}" alt="" width="768" height="341" loading="lazy">
+      ${photo(image, { sizes: '(max-width: 760px) 72vw, 37vw' })}
       <div class="identity-copy"><span>${title}</span><small>${call}</small></div>
     </div>
   </div>`;
@@ -165,6 +193,29 @@ function projectOptions() {
           <p class="choice-example"><strong>Exemplo</strong> Uma indústria que precisa organizar produtos por linha e receber pedidos de cotação.</p>
           <a class="button button-primary" href="#sob-medida">Entender o projeto sob medida</a>
         </article>
+      </div>
+      <a class="text-link process-link" href="#escopos">Ver os escopos de referência</a>
+    </div>
+  </section>`;
+}
+
+function referenceOffers() {
+  return `<section class="reference-offers" id="escopos" aria-labelledby="offers-title">
+    <div class="wrap">
+      <div class="section-intro" data-enter>
+        <h2 id="offers-title">Escopos de referência</h2>
+        <p>Veja o que pode entrar em cada tipo de projeto. Valores e prazos são definidos na proposta.</p>
+      </div>
+      <div class="offer-grid">
+        ${offers.map(offer => `<article class="offer-card">
+          <h3>${offer.title}</h3>
+          <p>${offer.description}</p>
+          <h4>Entregas</h4>
+          <ul>${offer.included.map(item => `<li>${item}</li>`).join('')}</ul>
+          <h4>Opcionais</h4>
+          <ul>${offer.optional.map(item => `<li>${item}</li>`).join('')}</ul>
+          <a class="text-link" href="${whatsapp(`Olá, Barbetta Sites! Quero uma proposta para o escopo ${offer.title.toLowerCase()}.`)}" ${external}>Pedir proposta de ${offer.title.toLowerCase()}</a>
+        </article>`).join('')}
       </div>
     </div>
   </section>`;
@@ -278,7 +329,16 @@ function homepage() {
         <p>Experimente buscar em outro setor ou escolha outro objetivo.</p>
       </div>
       <div class="model-grid">${models.map(modelCard).join('')}</div>
-      <a class="text-link catalog-link" href="#personalizacao">Ver um modelo personalizado</a>
+      <nav class="catalog-tools" aria-label="Ferramentas do catálogo">
+        <a class="text-link" href="#personalizacao">Ver um modelo personalizado</a>
+        <a class="text-link" href="personalizar/index.html">Testar com minha marca</a>
+        <a class="text-link" href="comparar/index.html">Comparar dois modelos</a>
+      </nav>
+      <nav class="sector-directory" id="setores" aria-label="Sites por setor">
+        <h3>Sites por setor</h3>
+        <ul>${Object.values(sectors).map(sector => `<li><a href="segmentos/${sector.id}/index.html">${sector.name}</a></li>`).join('')}</ul>
+        <a class="text-link" href="${sectorRequest}" ${external}>Sugerir um modelo para outro setor</a>
+      </nav>
     </div>
   </section>
   ${comparison()}
@@ -298,13 +358,14 @@ function homepage() {
       ${projectArtwork()}
     </div>
   </section>
+  ${referenceOffers()}
   ${processSteps()}
   ${frequentQuestions()}
   <section class="contact" id="orcamento" aria-labelledby="contact-title">
     <div class="wrap contact-layout" data-enter>
       <div class="section-intro">
         <h2 id="contact-title">Vamos criar <em>seu site?</em></h2>
-        <p>Me chama no WhatsApp e me conta o que a sua empresa precisa. A gente pode adaptar um dos modelos ou criar seu site do zero.</p>
+        <p>Me chama no WhatsApp e me conta o que a sua empresa precisa. A gente pode adaptar um dos modelos ou criar seu site do zero.</p>${site.email ? `\n        <p><a class="text-link" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></p>` : ''}
       </div>
       <a class="whatsapp-card" href="${contactLink}" ${external} data-loop>
         <span class="whatsapp-icon">${chatIcon}</span>
@@ -313,11 +374,13 @@ function homepage() {
     </div>
   </section>
 </main>
+<a class="floating-contact" href="${contactLink}" ${external} aria-label="Chamar a Barbetta Sites no WhatsApp" hidden>${chatIcon}<span>WhatsApp</span></a>
 <footer class="site-footer">
   <div class="wrap footer-layout">
     ${brand}
     <p>Sites profissionais para empresas.</p>
     <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#orcamento">Contato</a></nav>
+    <a class="text-link portfolio-link" href="projetos/index.html">Projetos de clientes</a>
     <button class="motion-toggle" type="button" hidden>Ativar animações</button>
   </div>
 </footer>`,
@@ -330,7 +393,12 @@ function modelScope(model, quote) {
       <div>
         <h2 id="scope-title">O que vem no modelo</h2>
         <ul class="scope-features">${model.scope.sections.map(section => `<li>${section}</li>`).join('')}</ul>
-        <a class="scope-link" href="${quote}" ${external}>Pedir adaptação deste modelo</a>
+        <div class="scope-actions">
+          <a class="scope-link" href="${quote}" ${external}>Pedir adaptação deste modelo</a>
+          <a class="scope-text-link" href="../../personalizar/index.html?modelo=${model.id}">Testar com minha marca</a>
+          <a class="scope-text-link" href="../../comparar/index.html?a=${model.id}">Comparar este modelo</a>
+        </div>
+        ${shareControl(new URL(`/modelos/${model.id}/`, site.origin).href, 'Copiar link da demonstração', false)}
       </div>
       <dl class="scope-details">
         <div>
@@ -353,8 +421,11 @@ function demoPage(model) {
     title: `${model.brand} | Demonstração Barbetta Sites`,
     description: `Demonstração de site para ${model.category.toLowerCase()} desenvolvida pela Barbetta Sites.`,
     script: 'demo.js',
+    sharing: true,
     root: '../../',
     className: 'demo',
+    pathname: `/modelos/${model.id}/`,
+    image: `/assets/share/${model.id}.jpg`,
     body: `
 <a class="demo-skip" href="#conteudo">Ir para o conteúdo</a>
 <div class="sample-bar">
@@ -380,7 +451,7 @@ function demoPage(model) {
           <p>${model.intro}</p>
           <a class="demo-button" href="#explorar">${model.call}</a>
         </div>
-        <img class="demo-hero-image" src="../../assets/${model.image}" alt="${model.alt}" width="768" height="341" fetchpriority="high" data-portal-image>
+        ${photo(model.image, { root: '../../', alt: model.alt, sizes: '(max-width: 760px) 100vw, 65vw', priority: true, className: 'demo-hero-image', portal: true })}
       </div>
     </section>
     <section class="demo-content" id="explorar">
@@ -388,8 +459,8 @@ function demoPage(model) {
         <h2>${model.section}</h2>
         <p class="section-description">${model.sectionIntro}</p>
         <div class="feature-grid${model.items.length === 2 ? ' two-items' : ''}">
-          ${model.items.map(([title, description, tag, photo, alt]) => `<article class="feature">
-            ${photo ? `<img src="../../assets/${photo}" alt="${alt}" width="768" height="341" loading="lazy">` : ''}
+          ${model.items.map(([title, description, tag, image, alt]) => `<article class="feature">
+            ${image ? photo(image, { root: '../../', alt, sizes: '(max-width: 510px) 90vw, 45vw' }) : ''}
             <div class="feature-copy"><h3>${title}</h3><p>${description}</p>${tag ? `<strong>${tag}</strong>` : ''}</div>
           </article>`).join('')}
         </div>
@@ -418,10 +489,25 @@ function demoPage(model) {
 
 await mkdir(output, { recursive: true });
 await cp(source, output, { recursive: true });
-await writeFile(new URL('index.html', output), homepage());
-await Promise.all(models.map(async model => {
-  const route = new URL(`modelos/${model.id}/`, output);
+const newPages = { page, contactLink, whatsapp, photo };
+const routes = [
+  { path: '', html: homepage() },
+  ...models.map(model => ({ path: `modelos/${model.id}/`, html: demoPage(model) })),
+  ...models.map(model => ({ path: `segmentos/${sectors[model.id].id}/`, html: sectorPage(model, newPages) })),
+  { path: 'comparar/', html: modelsComparisonPage(newPages) },
+  { path: 'personalizar/', html: previewPage(newPages), index: false },
+  { path: 'projetos/', html: portfolioPage(newPages), index: clientProjects.length > 0 },
+];
+await Promise.all(routes.map(async ({ path, html }) => {
+  const route = new URL(path, output);
   await mkdir(route, { recursive: true });
-  await writeFile(new URL('index.html', route), demoPage(model));
+  await writeFile(new URL('index.html', route), html);
 }));
-console.log(`Site gerado em dist/ com ${models.length} demonstrações.`);
+const sitemap = routes.filter(route => route.index !== false)
+  .map(route => `  <url><loc>${escapeHtml(new URL(`/${route.path}`, site.origin).href)}</loc></url>`)
+  .join('\n');
+await Promise.all([
+  writeFile(new URL('sitemap.xml', output), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap}\n</urlset>\n`),
+  writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\nSitemap: ${new URL('/sitemap.xml', site.origin).href}\n`),
+]);
+console.log(`Site gerado em dist/ com ${routes.length} páginas.`);
