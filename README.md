@@ -14,4 +14,4 @@ O conteúdo dos modelos fica em `scripts/modelos.mjs`. A estrutura das páginas 
 
 Os links comerciais abrem o WhatsApp no número configurado em `scripts/build.mjs`. A mensagem inicial acompanha o contexto da página, como o nome do modelo ou o pedido de site sob medida.
 
-As animações respeitam a preferência do dispositivo por movimento reduzido. A transição de imagem entre as páginas usa a API View Transition quando o navegador oferece suporte.
+As animações contínuas rodam enquanto suas seções estão visíveis. O controle de pausa respeita a preferência inicial de movimento reduzido e guarda a escolha na sessão do navegador. A transição de imagem entre as páginas usa a API View Transition quando o navegador oferece suporte.

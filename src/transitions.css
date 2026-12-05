@@ -51,3 +51,7 @@
     animation-duration: 0s !important;
   }
 }
+
+:root.motion-paused::view-transition-group(*),
+:root.motion-paused::view-transition-old(*),
+:root.motion-paused::view-transition-new(*) { animation-duration: 0s !important; }

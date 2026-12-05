@@ -40,32 +40,9 @@ const modelGrid = document.querySelector('.model-grid');
 const filterButtons = filters.querySelectorAll('button');
 const cards = modelGrid.querySelectorAll('.model-card');
 const filterStatus = document.querySelector('#filter-status');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const motionToggle = document.querySelector('.motion-toggle');
 const root = document.documentElement;
 let requestedFilter = filterButtons[0];
 let filterTransition;
-
-function motionIsReduced() {
-  return reducedMotion.matches && !root.classList.contains('motion-opt-in');
-}
-
-function updateMotionToggle() {
-  motionToggle.hidden = !reducedMotion.matches;
-  motionToggle.textContent = motionIsReduced() ? 'Ativar animações' : 'Desativar animações';
-}
-
-motionToggle.addEventListener('click', () => {
-  const enabled = root.classList.toggle('motion-opt-in');
-  try {
-    sessionStorage.setItem('barbetta-motion', enabled ? 'on' : 'off');
-  } catch {
-    // The current page still honors the user's choice.
-  }
-  updateMotionToggle();
-});
-reducedMotion.addEventListener('change', updateMotionToggle);
-updateMotionToggle();
 
 for (const card of cards) {
   card.style.setProperty('--filter-name', `card-${card.dataset.modelId}`);
@@ -92,7 +69,7 @@ filters.addEventListener('click', event => {
   requestedFilter = button;
   filterTransition?.skipTransition();
 
-  if (motionIsReduced() || !document.startViewTransition) {
+  if (root.classList.contains('motion-paused') || !document.startViewTransition) {
     applyFilter(button);
     return;
   }
@@ -115,7 +92,7 @@ const finePointer = window.matchMedia('(any-hover: hover) and (any-pointer: fine
 let sceneFrame = 0;
 
 heroArt.addEventListener('pointermove', event => {
-  if (event.pointerType === 'touch' || !finePointer.matches || motionIsReduced()) return;
+  if (event.pointerType === 'touch' || !finePointer.matches || root.classList.contains('motion-paused')) return;
   cancelAnimationFrame(sceneFrame);
   const { clientX, clientY } = event;
   sceneFrame = requestAnimationFrame(() => {
@@ -137,13 +114,16 @@ heroArt.addEventListener('pointerleave', () => {
   heroArt.classList.remove('is-tracking');
 });
 
+const animatedSections = document.querySelectorAll('[data-enter], [data-loop]');
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
+      const loops = entry.target.hasAttribute('data-loop');
+      if (loops) entry.target.classList.toggle('is-looping', entry.isIntersecting);
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-entered');
-      observer.unobserve(entry.target);
+      if (entry.target.hasAttribute('data-enter')) entry.target.classList.add('is-entered');
+      if (!loops) observer.unobserve(entry.target);
     }
   }, { threshold: 0.08 });
-  document.querySelectorAll('[data-enter]').forEach(element => observer.observe(element));
+  animatedSections.forEach(element => observer.observe(element));
 }

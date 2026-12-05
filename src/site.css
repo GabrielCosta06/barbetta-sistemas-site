@@ -194,6 +194,7 @@ h2 { font-size: clamp(2.15rem, 4.2vw, 3.85rem); line-height: 1.04; }
 .site-footer p { color: var(--muted); font-size: .9rem; }
 .site-footer nav { margin-left: auto; gap: 1.45rem; font-size: .9rem; }
 .site-footer nav a:hover { color: var(--accent); }
+.site-footer .motion-toggle { margin: 0; }
 
 @media (update: fast) {
   .hero h1 > *, .hero-copy > p, .hero .actions { animation: text-rise .86s cubic-bezier(.18, .83, .22, 1) both; }
@@ -204,6 +205,7 @@ h2 { font-size: clamp(2.15rem, 4.2vw, 3.85rem); line-height: 1.04; }
   .hero-stage {
     transform: perspective(900px) rotateX(calc(var(--tilt-y, 0) * -7deg)) rotateY(calc(var(--tilt-x, 0) * 9deg));
     transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+    animation: window-float 7.2s ease-in-out infinite paused;
   }
   .browser-main, .browser-small {
     transition: translate .35s cubic-bezier(.2, .8, .2, 1);
@@ -237,6 +239,46 @@ h2 { font-size: clamp(2.15rem, 4.2vw, 3.85rem); line-height: 1.04; }
   .whatsapp-card:hover::after, .whatsapp-card:focus-visible::after {
     transform: translateX(110%); transition: transform .7s ease;
   }
+
+  .hero-art::before, .custom-art::before {
+    animation: ambient-light 9s ease-in-out infinite paused;
+  }
+  .custom-art::before { animation-delay: -4.5s; }
+  .hero-orbit::after { animation: star-glow 4.4s ease-in-out infinite paused; }
+  @supports (offset-path: ellipse(50% 50%)) {
+    .hero-orbit::after {
+      --orbit-start: 13%;
+      top: 0; right: auto; bottom: auto; left: 0;
+      offset-path: ellipse(50% 50% at 50% 50%);
+      offset-distance: var(--orbit-start);
+      offset-rotate: 0deg;
+      animation: orbit-pass 12s linear infinite paused;
+    }
+    .hero-orbit-tall::after {
+      --orbit-start: 71%;
+      animation-duration: 8.5s;
+      animation-direction: reverse;
+    }
+  }
+  .wire-window:last-child::after {
+    position: absolute; inset: 0; content: ""; pointer-events: none;
+    background: linear-gradient(119deg, transparent 38%, rgb(193 152 255 / 20%) 51%, transparent 64%);
+    transform: translateX(-110%);
+    animation: wire-sweep 8.3s ease-in-out infinite paused;
+  }
+  .whatsapp-icon { position: relative; }
+  .whatsapp-icon::after {
+    position: absolute; inset: 11%; content: ""; pointer-events: none;
+    border-radius: inherit; box-shadow: 0 0 13px 3px #82e5aa;
+    opacity: .16;
+    animation: contact-glow 3.8s ease-in-out infinite paused;
+  }
+  .hero-art.is-looping .hero-stage,
+  .hero-art.is-looping::before,
+  .hero-art.is-looping .hero-orbit::after,
+  .custom-art.is-looping::before,
+  .custom-art.is-looping .wire-window:last-child::after,
+  .whatsapp-card.is-looping .whatsapp-icon::after { animation-play-state: running; }
 
   @supports (animation-timeline: scroll()) {
     html::before {
@@ -282,6 +324,28 @@ h2 { font-size: clamp(2.15rem, 4.2vw, 3.85rem); line-height: 1.04; }
 @keyframes stage-exit {
   to { translate: 0 -13%; opacity: .72; }
 }
+@keyframes window-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -11px; }
+}
+@keyframes ambient-light {
+  0%, 100% { scale: .98; opacity: .68; }
+  50% { scale: 1.08; opacity: 1; }
+}
+@keyframes orbit-pass {
+  from { offset-distance: var(--orbit-start); }
+  to { offset-distance: calc(var(--orbit-start) + 100%); }
+}
+@keyframes star-glow {
+  50% { scale: 1.32; opacity: .7; }
+}
+@keyframes wire-sweep {
+  0%, 21% { transform: translateX(-110%); }
+  69%, 100% { transform: translateX(110%); }
+}
+@keyframes contact-glow {
+  50% { opacity: .42; scale: 1.09; }
+}
 
 @media (max-width: 1050px) {
   .model-card { grid-column: span 3; }
@@ -321,3 +385,11 @@ h2 { font-size: clamp(2.15rem, 4.2vw, 3.85rem); line-height: 1.04; }
   :root:not(.motion-opt-in) .model-card:hover .card-preview img,
   :root:not(.motion-opt-in) .card-link:focus-visible .card-preview img { transform: none; }
 }
+:root.motion-paused, :root.motion-paused *, :root.motion-paused::before,
+:root.motion-paused *::before, :root.motion-paused *::after {
+  scroll-behavior: auto !important; transition: none !important; animation: none !important;
+}
+:root.motion-paused .hero-stage,
+:root.motion-paused .model-card:hover,
+:root.motion-paused .model-card:hover .card-preview img,
+:root.motion-paused .card-link:focus-visible .card-preview img { transform: none; }

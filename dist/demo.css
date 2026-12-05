@@ -164,5 +164,6 @@ button { cursor: pointer; }
   .demo-button.compact { font-size: .82rem; padding-inline: .55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  :root:not(.motion-opt-in) { scroll-behavior: auto; }
 }
+:root.motion-paused { scroll-behavior: auto; }

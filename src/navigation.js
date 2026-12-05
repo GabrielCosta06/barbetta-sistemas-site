@@ -1,18 +1,48 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const modelRoute = /(?:^|\/)modelos\/([a-z0-9-]+)(?:\/(?:index\.html)?)?$/;
+  const root = document.documentElement;
+  let motionChoice;
+  let motionButtons = [];
 
   try {
-    if (sessionStorage.getItem('barbetta-motion') === 'on') {
-      document.documentElement.classList.add('motion-opt-in');
-    }
+    motionChoice = sessionStorage.getItem('barbetta-motion');
   } catch {
     // Navigation still works when the browser blocks session storage.
   }
 
+  function updateMotion() {
+    const enabled = motionChoice === 'on' || (motionChoice !== 'off' && !reducedMotion.matches);
+    root.classList.toggle('motion-opt-in', motionChoice === 'on');
+    root.classList.toggle('motion-paused', !enabled);
+    for (const button of motionButtons) {
+      button.textContent = enabled ? 'Pausar animações' : 'Ativar animações';
+    }
+  }
+
+  updateMotion();
+  reducedMotion.addEventListener('change', updateMotion);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    motionButtons = document.querySelectorAll('.motion-toggle');
+    for (const button of motionButtons) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        motionChoice = root.classList.contains('motion-paused') ? 'on' : 'off';
+        try {
+          sessionStorage.setItem('barbetta-motion', motionChoice);
+        } catch {
+          // The current page still honors the user's choice.
+        }
+        updateMotion();
+      });
+    }
+    updateMotion();
+  });
+
   function prepareImage(transition, activation, useDestination) {
     if (!transition) return;
-    if (reducedMotion.matches && !document.documentElement.classList.contains('motion-opt-in')) {
+    if (root.classList.contains('motion-paused')) {
       transition.skipTransition();
       return;
     }
@@ -28,7 +58,6 @@
       : document.querySelector(`[data-model-id="${from || to}"] .mini-hero img`);
     if (!image || !image.getClientRects().length) return;
 
-    const root = document.documentElement;
     root.classList.add('is-model-transition');
     image.style.viewTransitionName = 'model-photo';
     const clean = () => {

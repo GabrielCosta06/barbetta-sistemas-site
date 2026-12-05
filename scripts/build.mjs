@@ -37,7 +37,7 @@ ${body}
 }
 
 function heroArtwork() {
-  return `<div class="hero-art" aria-hidden="true">
+  return `<div class="hero-art" aria-hidden="true" data-loop>
     <div class="hero-orbit hero-orbit-wide"></div>
     <div class="hero-orbit hero-orbit-tall"></div>
     <div class="hero-light"></div>
@@ -64,7 +64,7 @@ function heroArtwork() {
 }
 
 function projectArtwork() {
-  return `<div class="custom-art" aria-hidden="true" data-enter>
+  return `<div class="custom-art" aria-hidden="true" data-enter data-loop>
     <div class="wire-window"></div>
     <div class="wire-window"></div>
     <div class="wire-window">
@@ -158,7 +158,7 @@ function homepage() {
         <h2 id="contact-title">Vamos criar <em>seu site?</em></h2>
         <p>Me chama no WhatsApp e me conta o que a sua empresa precisa. A gente pode adaptar um dos modelos ou criar seu site do zero.</p>
       </div>
-      <a class="whatsapp-card" href="${contactLink}" ${external}>
+      <a class="whatsapp-card" href="${contactLink}" ${external} data-loop>
         <span class="whatsapp-icon">${chatIcon}</span>
         <span class="whatsapp-details"><span>Chamar no WhatsApp</span><strong>${phone}</strong></span>
       </a>
@@ -170,6 +170,7 @@ function homepage() {
     ${brand}
     <p>Sites profissionais para empresas.</p>
     <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#orcamento">Contato</a></nav>
+    <button class="motion-toggle" type="button" hidden>Ativar animações</button>
   </div>
 </footer>`,
   });
