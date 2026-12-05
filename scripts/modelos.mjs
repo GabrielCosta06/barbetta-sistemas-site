@@ -1,7 +1,19 @@
+export const goals = [
+  { id: 'contatos', name: 'Receber contatos' },
+  { id: 'catalogo', name: 'Mostrar meu catálogo' },
+  { id: 'agendamentos', name: 'Receber agendamentos' },
+];
+
 export const models = [
   {
     id: 'terra-e-brasa', category: 'Gastronomia', theme: 'terra', image: 'terra-brasa.jpg',
     brand: 'Terra & Brasa', title: 'Cozinha de fogo e origem.',
+    goals: ['catalogo', 'agendamentos'],
+    scope: {
+      sections: ['Apresentação do restaurante', 'Cardápio com pratos, descrições e preços', 'Seção sobre a casa'],
+      simulation: 'A reserva de mesa é demonstrativa. Você escolhe o número de pessoas e vê uma confirmação na tela.',
+      integrations: 'A proposta pode incluir reservas pelo WhatsApp ou conexão com a plataforma de reservas do restaurante.',
+    },
     intro: 'Cortes na brasa, vegetais da estação e receitas que deixam o ingrediente falar.',
     alt: 'Carne na brasa com legumes e alecrim em prato de cerâmica escura',
     nav: 'Cardápio', aboutNav: 'A casa', call: 'Ver cardápio', action: 'Simular reserva',
@@ -18,6 +30,12 @@ export const models = [
   {
     id: 'clinica-horizonte', category: 'Saúde', theme: 'saude', image: 'horizonte.jpg',
     brand: 'Clínica Horizonte', title: 'Cuidado integral para a sua saúde.',
+    goals: ['agendamentos'],
+    scope: {
+      sections: ['Apresentação da clínica', 'Lista de especialidades com descrições', 'Formulário de agendamento demonstrativo'],
+      simulation: 'O visitante escolhe uma especialidade e testa a confirmação de uma consulta com dados fictícios.',
+      integrations: 'A proposta pode incluir agendamento pelo WhatsApp ou conexão com a agenda que a clínica já utiliza.',
+    },
     intro: 'Um espaço de escuta e acolhimento para acompanhar a sua saúde em cada fase da vida.',
     alt: 'Médica de jaleco branco em um consultório iluminado',
     nav: 'Especialidades', aboutNav: 'A clínica', call: 'Ver especialidades', action: 'Simular agendamento',
@@ -34,6 +52,12 @@ export const models = [
   {
     id: 'vertice-arquitetura', category: 'Arquitetura', theme: 'vertice', image: 'vertice.jpg',
     brand: 'Vértice Arquitetura', title: 'Arquitetura que conecta pessoas e espaços.',
+    goals: ['contatos'],
+    scope: {
+      sections: ['Portfólio com fotos e descrições de projetos', 'Apresentação do estúdio', 'Área de contato por tipo de projeto'],
+      simulation: 'O formulário simula uma consulta ao estúdio com a escolha de um tipo de projeto.',
+      integrations: 'A proposta pode incluir pedidos de orçamento pelo WhatsApp ou envio das consultas para o e-mail do estúdio.',
+    },
     intro: 'Projetamos espaços que respondem ao terreno, à luz e às rotinas de quem vive neles.',
     alt: 'Residência de concreto com amplas janelas em meio à vegetação',
     nav: 'Projetos', aboutNav: 'O estúdio', call: 'Ver projetos', action: 'Simular contato',
@@ -49,6 +73,12 @@ export const models = [
   {
     id: 'nexo-consultoria', category: 'Serviços', theme: 'nexo', image: 'nexo.jpg',
     brand: 'Nexo Consultoria', title: 'Estratégia e gestão para decisões melhores.',
+    goals: ['contatos'],
+    scope: {
+      sections: ['Apresentação da consultoria', 'Área de soluções e serviços', 'Seção sobre o método de trabalho'],
+      simulation: 'O formulário demonstra como um visitante escolhe uma solução e solicita uma conversa.',
+      integrations: 'A proposta pode incluir contato pelo WhatsApp, encaminhamento por e-mail ou integração com o CRM da empresa.',
+    },
     intro: 'Apoio a empresas que querem organizar a operação e definir com clareza o próximo passo.',
     alt: 'Dois consultores avaliando documentos em uma sala de reuniões',
     nav: 'Soluções', aboutNav: 'Como trabalhamos', call: 'Conhecer soluções', action: 'Simular conversa',
@@ -65,6 +95,12 @@ export const models = [
   {
     id: 'forma-casa', category: 'Lojas', theme: 'forma', image: 'forma-casa.jpg',
     brand: 'Forma Casa', title: 'Design autoral para a sua casa.',
+    goals: ['catalogo'],
+    scope: {
+      sections: ['Apresentação da coleção', 'Vitrine com fotos, descrições e preços de exemplo', 'Seção sobre a marca'],
+      simulation: 'O visitante escolhe uma peça e testa a confirmação de um pedido fictício.',
+      integrations: 'A proposta pode incluir catálogo gerenciável, pedidos pelo WhatsApp ou integração com uma plataforma de comércio eletrônico.',
+    },
     intro: 'Madeira, tecidos naturais e formas pensadas para acompanhar o seu dia a dia.',
     alt: 'Poltrona de madeira e linho em sala moderna iluminada pelo sol',
     nav: 'Coleção', aboutNav: 'Sobre a marca', call: 'Conhecer a coleção', action: 'Simular pedido',

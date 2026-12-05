@@ -35,49 +35,55 @@ function updateNavigation() {
 window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
 
-const filters = document.querySelector('.filters');
+const filters = document.querySelector('.catalog-filters');
 const modelGrid = document.querySelector('.model-grid');
-const filterButtons = filters.querySelectorAll('button');
+const filterButtons = filters.querySelectorAll('button[data-filter]');
 const cards = modelGrid.querySelectorAll('.model-card');
 const filterStatus = document.querySelector('#filter-status');
+const filterReset = filters.querySelector('.filter-reset');
+const filterEmpty = document.querySelector('.filter-empty');
 const root = document.documentElement;
-let requestedFilter = filterButtons[0];
+const selectedFilters = { goal: 'all', category: 'all' };
 let filterTransition;
 
 for (const card of cards) {
   card.style.setProperty('--filter-name', `card-${card.dataset.modelId}`);
 }
 
-function applyFilter(button) {
-  const category = button.dataset.filter;
-  const showAll = category === 'Todos';
-  modelGrid.classList.toggle('filtered', !showAll);
+function applyFilters() {
+  const { goal, category } = selectedFilters;
+  const filtered = goal !== 'all' || category !== 'all';
+  modelGrid.classList.toggle('filtered', filtered);
   for (const filter of filterButtons) {
-    filter.setAttribute('aria-pressed', String(filter === button));
+    const group = filter.closest('[data-filter-group]').dataset.filterGroup;
+    filter.setAttribute('aria-pressed', String(filter.dataset.filter === selectedFilters[group]));
   }
+
   let visible = 0;
   for (const card of cards) {
-    card.hidden = !showAll && card.dataset.category !== category;
+    const matchesGoal = goal === 'all' || card.dataset.goals.split(' ').includes(goal);
+    const matchesCategory = category === 'all' || card.dataset.category === category;
+    card.hidden = !matchesGoal || !matchesCategory;
     if (!card.hidden) visible += 1;
   }
-  filterStatus.textContent = visible === 1 ? '1 modelo exibido.' : `${visible} modelos exibidos.`;
+
+  modelGrid.hidden = visible === 0;
+  filterEmpty.hidden = visible !== 0;
+  filterReset.hidden = !filtered;
+  filterStatus.classList.toggle('visually-hidden', !filtered);
+  filterStatus.textContent = visible === 1 ? '1 modelo encontrado' : `${visible} modelos encontrados`;
 }
 
-filters.addEventListener('click', event => {
-  const button = event.target.closest('button[data-filter]');
-  if (!button || button === requestedFilter) return;
-  requestedFilter = button;
+function updateFilters() {
   filterTransition?.skipTransition();
 
   if (root.classList.contains('motion-paused') || !document.startViewTransition) {
-    applyFilter(button);
+    applyFilters();
     return;
   }
 
   root.classList.add('is-filtering');
-  const transition = document.startViewTransition(() => {
-    if (button === requestedFilter) applyFilter(button);
-  });
+  const transition = document.startViewTransition(applyFilters);
   filterTransition = transition;
   transition.finished.then(() => {
     if (filterTransition === transition) {
@@ -85,6 +91,22 @@ filters.addEventListener('click', event => {
       filterTransition = null;
     }
   });
+}
+
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button[data-filter]');
+  if (!button) return;
+  const group = button.closest('[data-filter-group]').dataset.filterGroup;
+  if (button.dataset.filter === selectedFilters[group]) return;
+  selectedFilters[group] = button.dataset.filter;
+  updateFilters();
+});
+
+filterReset.addEventListener('click', () => {
+  selectedFilters.goal = 'all';
+  selectedFilters.category = 'all';
+  filters.querySelector('[data-filter-group="goal"] [data-filter="all"]').focus();
+  updateFilters();
 });
 
 const comparison = document.querySelector('[data-comparison]');

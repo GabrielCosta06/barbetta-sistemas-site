@@ -1,15 +1,16 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
-import { models } from './modelos.mjs';
+import { goals, models } from './modelos.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const source = new URL('../src/', import.meta.url);
-const categories = ['Todos', ...new Set(models.map(model => model.category))];
+const categories = [...new Set(models.map(model => model.category))];
 const restaurant = models.find(model => model.id === 'terra-e-brasa');
 const brand = '<a class="brand" href="#inicio" aria-label="Barbetta Sites, início"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sites</a>';
 const phone = '+55 (19) 99836-8671';
 const whatsapp = message => `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
 const contactLink = whatsapp('Olá, Barbetta Sites! Quero conversar sobre um site para a minha empresa.');
 const customLink = whatsapp('Olá, Barbetta Sites! Quero conversar sobre um site 100% personalizado para a minha empresa.');
+const faqLink = whatsapp('Olá, Barbetta Sites! Tenho uma dúvida antes de contratar um site.');
 const external = 'target="_blank" rel="noopener"';
 const chatIcon = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
   <path d="M26.6 15.7a10.6 10.6 0 0 1-15.4 9.5l-5.7 1.6 1.5-5.6a10.6 10.6 0 1 1 19.6-5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
@@ -76,7 +77,7 @@ function projectArtwork() {
 }
 
 function modelCard(model) {
-  return `<article class="model-card" data-model-id="${model.id}" data-category="${model.category}">
+  return `<article class="model-card" data-model-id="${model.id}" data-category="${model.category}" data-goals="${model.goals.join(' ')}">
     <a class="card-link" href="modelos/${model.id}/index.html" aria-label="Ver demonstração de ${model.brand}">
       <div class="card-preview theme-${model.theme}" aria-hidden="true">
         <div class="mini-nav"><strong>${model.brand}</strong><span>${model.nav} &nbsp;&nbsp; ${model.aboutNav}</span></div>
@@ -91,6 +92,16 @@ function modelCard(model) {
       </div>
     </a>
   </article>`;
+}
+
+function filterGroup({ group, label, all, options }) {
+  const choices = [{ id: 'all', name: all }, ...options];
+  return `<div class="filter-row" data-filter-group="${group}" role="group" aria-labelledby="${group}-filter-label">
+    <p class="filter-label" id="${group}-filter-label">${label}</p>
+    <div class="filters">
+      ${choices.map(option => `<button class="filter" type="button" aria-pressed="${option.id === 'all'}" data-filter="${option.id}">${option.name}</button>`).join('')}
+    </div>
+  </div>`;
 }
 
 function identitySample({ brand, title, nav, aboutNav, call, image }, version) {
@@ -180,6 +191,32 @@ function processSteps() {
           <p>Com a proposta aprovada, criamos o site e enviamos uma prévia para sua revisão antes de publicar.</p>
         </li>
       </ol>
+      <a class="text-link process-link" href="#duvidas">Ver dúvidas frequentes</a>
+    </div>
+  </section>`;
+}
+
+function frequentQuestions() {
+  const questions = [
+    ['Preciso já ter um domínio?', 'Se você já tem um domínio, podemos usar esse endereço no novo site. Se precisa registrar um, conversamos sobre o nome, a titularidade, o acesso à conta e a renovação antes de fechar.'],
+    ['Como funciona a hospedagem?', 'Na proposta, indicamos onde o site ficará hospedado, quem vai administrar o serviço e quais custos e renovações se aplicam. Se você já tem hospedagem, avaliamos se ela atende ao projeto.'],
+    ['A manutenção está incluída?', 'A proposta descreve o suporte combinado após a publicação. Manutenção recorrente, backups e atualizações técnicas podem entrar no escopo conforme o projeto.'],
+    ['Como faço para atualizar textos e fotos?', 'Se você pretende editar o conteúdo com frequência, podemos prever um painel de edição. A proposta indica quais partes você poderá atualizar e como solicitar outras alterações.'],
+    ['O que preciso preparar para começar?', 'Tenha em mente o objetivo do site e os serviços ou produtos que quer apresentar. Separe o logotipo, as fotos, os textos e as referências que já tiver. Na conversa inicial, combinamos quem prepara os materiais que faltarem.'],
+  ];
+
+  return `<section class="faq" id="duvidas" aria-labelledby="faq-title">
+    <div class="wrap faq-layout">
+      <div class="section-intro" data-enter>
+        <h2 id="faq-title">Dúvidas antes de começar</h2>
+        <a class="text-link faq-contact" href="${faqLink}" ${external}>Tirar uma dúvida no WhatsApp</a>
+      </div>
+      <div class="faq-list">
+        ${questions.map(([question, answer]) => `<details class="faq-item">
+          <summary>${question}</summary>
+          <p>${answer}</p>
+        </details>`).join('')}
+      </div>
     </div>
   </section>`;
 }
@@ -221,12 +258,25 @@ function homepage() {
     <div class="wrap">
       <div class="section-intro" data-enter>
         <h2 id="catalog-title">Encontre seu ponto de partida.</h2>
-        <p>Explore cinco demonstrações e escolha um modelo para adaptar à sua marca, ao seu conteúdo e ao seu negócio.</p>
+        <p>Explore cinco demonstrações e encontre um modelo pelo objetivo do site ou pelo setor da sua empresa.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filtrar modelos por categoria">
-        ${categories.map((category, index) => `<button class="filter" type="button" aria-pressed="${index === 0}" data-filter="${category}">${category}</button>`).join('')}
+      <div class="catalog-filters">
+        ${filterGroup({ group: 'goal', label: 'Objetivo', all: 'Todos os objetivos', options: goals })}
+        ${filterGroup({
+          group: 'category',
+          label: 'Setor',
+          all: 'Todos os setores',
+          options: categories.map(name => ({ id: name, name })),
+        })}
+        <div class="catalog-feedback">
+          <p class="visually-hidden" id="filter-status" role="status"></p>
+          <button class="text-link filter-reset" type="button" hidden>Limpar filtros</button>
+        </div>
       </div>
-      <p class="visually-hidden" id="filter-status" role="status"></p>
+      <div class="filter-empty" hidden>
+        <h3>Nenhum modelo com esses filtros</h3>
+        <p>Experimente buscar em outro setor ou escolha outro objetivo.</p>
+      </div>
       <div class="model-grid">${models.map(modelCard).join('')}</div>
       <a class="text-link catalog-link" href="#personalizacao">Ver um modelo personalizado</a>
     </div>
@@ -249,6 +299,7 @@ function homepage() {
     </div>
   </section>
   ${processSteps()}
+  ${frequentQuestions()}
   <section class="contact" id="orcamento" aria-labelledby="contact-title">
     <div class="wrap contact-layout" data-enter>
       <div class="section-intro">
@@ -266,11 +317,33 @@ function homepage() {
   <div class="wrap footer-layout">
     ${brand}
     <p>Sites profissionais para empresas.</p>
-    <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#como-funciona">Como funciona</a><a href="#orcamento">Contato</a></nav>
+    <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#orcamento">Contato</a></nav>
     <button class="motion-toggle" type="button" hidden>Ativar animações</button>
   </div>
 </footer>`,
   });
+}
+
+function modelScope(model, quote) {
+  return `<section class="demo-scope" id="recursos-do-modelo" aria-labelledby="scope-title">
+    <div class="container scope-layout">
+      <div>
+        <h2 id="scope-title">O que vem no modelo</h2>
+        <ul class="scope-features">${model.scope.sections.map(section => `<li>${section}</li>`).join('')}</ul>
+        <a class="scope-link" href="${quote}" ${external}>Pedir adaptação deste modelo</a>
+      </div>
+      <dl class="scope-details">
+        <div>
+          <dt>Nesta demonstração</dt>
+          <dd>${model.scope.simulation} <a href="#simular">Testar a simulação</a></dd>
+        </div>
+        <div>
+          <dt>Integrações sob proposta</dt>
+          <dd>${model.scope.integrations}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>`;
 }
 
 function demoPage(model) {
@@ -287,7 +360,7 @@ function demoPage(model) {
 <div class="sample-bar">
   <div class="container sample-layout">
     <a href="${catalog}#modelos">Voltar aos modelos</a>
-    <span>Demonstração Barbetta Sites</span>
+    <a class="sample-scope-link" href="#recursos-do-modelo">Recursos do modelo</a>
     <a class="sample-cta" href="${quote}" ${external}>Quero este modelo</a>
   </div>
 </div>
@@ -325,6 +398,7 @@ function demoPage(model) {
     <section class="demo-about" id="sobre">
       <div class="container"><h2>${model.about}</h2><p>${model.aboutCopy}</p></div>
     </section>
+    ${modelScope(model, quote)}
     <section class="demo-contact" id="simular" aria-labelledby="demo-contact-title">
       <div class="container demo-contact-layout">
         <div><h2 id="demo-contact-title">${model.action}</h2><p>Este formulário faz parte da demonstração. Use dados fictícios para testar.</p></div>

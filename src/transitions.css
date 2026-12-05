@@ -23,14 +23,16 @@
   }
 
   :root.is-filtering .model-card { view-transition-name: var(--filter-name); }
-  :root.is-filtering .filter[aria-pressed="true"] { view-transition-name: catalog-selection; }
+  :root.is-filtering [data-filter-group="goal"] .filter[aria-pressed="true"] { view-transition-name: catalog-goal; }
+  :root.is-filtering [data-filter-group="category"] .filter[aria-pressed="true"] { view-transition-name: catalog-category; }
 
   :root.is-filtering::view-transition-group(*) {
     animation-duration: .38s;
     animation-timing-function: cubic-bezier(.22, .8, .25, 1);
   }
 
-  :root.is-filtering::view-transition-group(catalog-selection) {
+  :root.is-filtering::view-transition-group(catalog-goal),
+  :root.is-filtering::view-transition-group(catalog-category) {
     overflow: clip;
     border-radius: 3rem;
   }

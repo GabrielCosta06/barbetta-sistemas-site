@@ -28,7 +28,8 @@ button { cursor: pointer; }
 
 .sample-bar { background: #101326; color: #f3effa; }
 .sample-layout { min-height: 3.45rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; font-size: .89rem; font-weight: 650; }
-.sample-layout span { color: #c6b8e4; }
+.sample-scope-link { color: #d6c2fb; text-underline-offset: .2em; }
+.sample-scope-link:hover { text-decoration: underline; }
 .sample-layout a:first-child:hover { text-decoration: underline; }
 .sample-cta { justify-self: end; padding: .4rem .8rem; border-radius: .4rem; color: #130b22; background: #b99aff; }
 .sample-cta:hover { background: #d1bbff; }
@@ -133,6 +134,18 @@ button { cursor: pointer; }
 .theme-forma .feature:nth-child(1) img { object-position: 75%; }
 .theme-forma .feature:nth-child(2) img { object-position: 8%; object-fit: none; }
 .demo-about { background: var(--panel); }
+.demo-scope { padding-block: clamp(2.7rem, 5.8vw, 4.8rem); background: #131429; color: #f5eff9; border-block: 1px solid #3d3358; }
+.scope-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: clamp(1.6rem, 5vw, 4.8rem); }
+.demo-scope h2 { font: 720 clamp(2.15rem, 4vw, 3.65rem)/1.04 "Bricolage Grotesque", var(--body); }
+.scope-features { display: grid; gap: .55rem; margin: 1rem 0 1.25rem; padding-left: 1.2rem; color: #ded7ea; }
+.scope-features li::marker { color: #c4a7ff; }
+.scope-link { display: inline-flex; align-items: center; padding: .54rem .85rem; min-height: 2.6rem; border: 1px solid #a48ad7; border-radius: .45rem; color: #f0e3ff; font-weight: 680; }
+.scope-link:hover { background: #33274e; }
+.scope-details { display: grid; gap: .8rem; margin: 0; }
+.scope-details > div { padding: .95rem 1.15rem; border: 1px solid #483b64; border-radius: .62rem; background: #1a1932; }
+.scope-details dt { color: #ebdefe; font-weight: 730; }
+.scope-details dd { margin: .25rem 0 0; color: #d4cbe1; }
+.scope-details a { color: #d9bfff; text-decoration: underline; text-underline-offset: .2em; }
 .demo-contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 6%; }
 .demo-form { display: grid; gap: .75rem; }
 .demo-form label { display: grid; gap: .3rem; font-weight: 660; }
@@ -145,8 +158,10 @@ button { cursor: pointer; }
 .demo-footer a { font-weight: 700; }
 
 @media (max-width: 760px) {
-  .sample-layout { grid-template-columns: 1fr auto; gap: .45rem; font-size: .8rem; }
-  .sample-layout span { display: none; }
+  .sample-layout { grid-template-columns: 1fr auto; gap: .32rem .6rem; padding-block: .52rem; font-size: .84rem; }
+  .sample-layout > a:first-child { font-size: .8rem; }
+  .sample-layout .sample-cta { grid-area: 1 / 2; padding-inline: .6rem; }
+  .sample-scope-link { grid-area: 2 / 1 / 3 / -1; justify-self: start; }
   .demo-nav { flex-wrap: wrap; padding-block: .75rem; gap: .6rem .85rem; }
   .demo-nav nav { order: 2; width: 100%; font-size: .94rem; }
   .demo-hero-layout { grid-template-columns: 1fr; min-height: auto; gap: 1.65rem; padding-block: 2.4rem; }
@@ -158,6 +173,7 @@ button { cursor: pointer; }
   .theme-nexo .demo-hero-layout { gap: 0; }
   .theme-nexo .demo-hero-copy { padding: 2.5rem 5%; }
   .demo-contact-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .scope-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 510px) {
   .feature-grid, .feature-grid.two-items { grid-template-columns: 1fr; }
