@@ -1,5 +1,5 @@
 export const site = {
-  origin: 'https://barbetta-sites.gabriexop.chatgpt.site',
+  origin: 'https://barbetta-sistemas.gabriexop.chatgpt.site',
   email: '',
 };
 
@@ -8,9 +8,9 @@ export const restaurantOffer = {
   title: 'Cardápio online e pedidos de reserva pelo WhatsApp',
   description: 'Reúna cardápio, horários e endereço em um site fácil de usar no celular. O cliente consulta as informações e fala direto com a sua equipe.',
   quoteLabel: 'Pedir orçamento no WhatsApp',
-  quoteMessage: 'Olá, Barbetta Sites! Quero um orçamento para um site com cardápio online para meu restaurante.',
+  quoteMessage: 'Olá, Barbetta Sistemas! Quero um orçamento para um site com cardápio online para meu restaurante.',
   reviewLabel: 'Pedir análise do meu cardápio',
-  reviewMessage: 'Olá, Barbetta Sites! Quero uma análise gratuita de como meu cardápio aparece no celular. O link atual é: ',
+  reviewMessage: 'Olá, Barbetta Sistemas! Quero uma análise gratuita de como meu cardápio aparece no celular. O link atual é: ',
   guideTitle: 'Quanto custa um site para restaurante?',
   guidePath: 'guias/quanto-custa-site-para-restaurante/',
 };
@@ -63,8 +63,8 @@ export const sectors = {
   'forma-casa': {
     id: 'lojas',
     name: 'Lojas',
-    title: 'Sites e catálogos para lojas',
-    description: 'Apresente produtos, coleções, preços e formas de pedir. Avalie quais recursos sua loja precisa para vender pela internet.',
+    title: 'Sistemas, sites e catálogos para lojas',
+    description: 'Organize estoque, pedidos e rotinas da loja com um sistema sob medida. Para vender online, apresente produtos em um site ou catálogo.',
     sections: [
       ['Vitrine de produtos', 'Reúna fotos, descrições e preços em uma coleção que o cliente possa consultar pelo celular.'],
       ['Informações da loja', 'Explique como comprar, quais regiões você atende e como falar com a equipe.'],
@@ -87,10 +87,10 @@ export const offers = [
     optional: ['Painel para gerenciar itens', 'Integração com plataforma de vendas'],
   },
   {
-    title: 'Projeto sob medida',
-    description: 'Para empresas que precisam de páginas, navegação ou funções próprias.',
-    included: ['Planejamento das páginas e da navegação', 'Design criado para a marca', 'Desenvolvimento e revisão em uma prévia'],
-    optional: ['Integrações com sistemas da empresa', 'Área restrita ou fluxo personalizado'],
+    title: 'Sistema sob medida',
+    description: 'Para organizar uma rotina da empresa, dos pedidos ao estoque, aos agendamentos ou ao atendimento.',
+    included: ['Mapeamento do processo e das pessoas que usam o sistema', 'Desenvolvimento do fluxo definido na proposta', 'Testes com uma prévia antes da entrega'],
+    optional: ['Integrações com ferramentas que a empresa já usa', 'Perfis de acesso e relatórios'],
   },
 ];
 

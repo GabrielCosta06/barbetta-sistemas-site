@@ -30,7 +30,7 @@ export function subpageHeader(root, contactLink) {
   return `<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header class="subpage-header">
       <div class="wrap subpage-nav">
-        <a class="brand" href="${root}index.html#inicio"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sites</a>
+        <a class="brand" href="${root}index.html#inicio"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sistemas</a>
         <nav aria-label="Navegação principal">
           <a class="text-link" href="${root}index.html#modelos">Catálogo</a>
           ${contactLink ? `<a class="button button-outline" href="${contactLink}" ${external}>Chamar no WhatsApp</a>` : ''}
@@ -42,7 +42,7 @@ export function subpageHeader(root, contactLink) {
 function subpageFooter(root) {
   return `<footer class="site-footer">
     <div class="wrap footer-layout">
-      <a class="brand" href="${root}index.html#inicio">Barbetta Sites</a>
+      <a class="brand" href="${root}index.html#inicio">Barbetta Sistemas</a>
       <nav aria-label="Navegação do rodapé">
         <a href="${root}index.html#modelos">Modelos</a>
         <a href="${root}index.html#escopos">Escopos</a>
@@ -56,12 +56,13 @@ function subpageFooter(root) {
 export function sectorPage(model, { page, whatsapp, photo }) {
   const sector = sectors[model.id];
   const root = '../../';
+  const isRetail = sector.id === 'lojas';
   if (model.id === restaurantOffer.modelId) {
-    return restaurantPage(model, { page, whatsapp, photo }, sector.title, root);
+    return restaurantPage(model, { page, whatsapp, photo }, root);
   }
-  const quote = whatsapp(`Olá, Barbetta Sites! Quero conversar sobre um site para o setor de ${sector.name.toLowerCase()}.`);
+  const quote = whatsapp(`Olá, Barbetta Sistemas! Quero conversar sobre um site para o setor de ${sector.name.toLowerCase()}.`);
   return page({
-    title: `${sector.title} | Barbetta Sites`,
+    title: `${sector.title} | Barbetta Sistemas`,
     description: sector.description,
     pathname: `/segmentos/${sector.id}/`,
     image: `/assets/share/${model.id}.jpg`,
@@ -86,21 +87,32 @@ export function sectorPage(model, { page, whatsapp, photo }) {
             ${sector.sections.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('')}
           </div>
           <a class="text-link" href="${root}personalizar/index.html?modelo=${model.id}">Testar o modelo com minha marca</a>
-        </section>
+        </section>${isRetail ? systemSection(whatsapp, 'Sistemas sob medida para lojas', 'Organize cadastro de produtos, controle de estoque e acompanhamento de pedidos em um fluxo adequado à sua equipe. Podemos avaliar o que precisa conversar com o caixa, o e-commerce ou as ferramentas que a loja já usa.', 'Quero conversar sobre um sistema para a minha loja.') : ''}
       </main>
       ${subpageFooter(root)}
     `,
   });
 }
 
-function restaurantPage(model, { page, whatsapp, photo }, title, root) {
+function systemSection(whatsapp, title, description, message) {
+  const quote = whatsapp(`Olá, Barbetta Sistemas! ${message}`);
+  return `<section class="wrap segment-details" id="sistemas" aria-labelledby="sistemas-title">
+    <div class="offer-card review-card">
+      <h2 id="sistemas-title">${title}</h2>
+      <p>${description}</p>
+      <a class="button button-primary" href="${quote}" ${external}>Conversar sobre um sistema</a>
+    </div>
+  </section>`;
+}
+
+function restaurantPage(model, { page, whatsapp, photo }, root) {
   const { quoteLabel, quoteMessage, reviewLabel, reviewMessage, guideTitle, guidePath } = restaurantOffer;
   const quote = whatsapp(quoteMessage);
   const demoPath = `${root}modelos/${model.id}/index.html`;
   const previewPath = `${root}personalizar/index.html?modelo=${model.id}&amp;tela=celular`;
   return page({
-    title: `${title} | Barbetta Sites`,
-    description: restaurantOffer.description,
+    title: 'Sistemas e sites para restaurantes | Barbetta Sistemas',
+    description: 'Sistemas sob medida para pedidos, reservas e rotinas de restaurantes. Conheça também o site com cardápio online e WhatsApp.',
     pathname: '/segmentos/gastronomia/',
     image: `/assets/share/${model.id}.jpg`,
     root,
@@ -138,6 +150,7 @@ function restaurantPage(model, { page, whatsapp, photo }, title, root) {
             <a class="button button-outline" href="${whatsapp(reviewMessage)}" ${external}>${reviewLabel}</a>
           </div>
         </section>
+        ${systemSection(whatsapp, 'Sistemas sob medida para restaurantes', 'Organize pedidos, acompanhe reservas e centralize rotinas de atendimento. Podemos desenhar um fluxo para sua equipe e avaliar integrações com as ferramentas que a casa já usa.', 'Quero conversar sobre um sistema para o meu restaurante.')}
       </main>
       ${subpageFooter(root)}
     `,
@@ -150,7 +163,7 @@ export function restaurantGuidePage({ page, whatsapp }) {
   const quote = whatsapp(quoteMessage);
   const description = 'Veja o que muda o preço de um site para restaurante e o que pedir na proposta para comparar escopo, domínio, hospedagem e manutenção.';
   return page({
-    title: `${guideTitle} | Barbetta Sites`,
+    title: `${guideTitle} | Barbetta Sistemas`,
     description,
     pathname: `/${guidePath}`,
     image: `/assets/share/${restaurantOffer.modelId}.jpg`,
@@ -210,8 +223,8 @@ function previewArticle(model, photo) {
 export function previewPage({ page, contactLink, photo }) {
   const first = models[0];
   return page({
-    title: 'Prévia com a sua marca | Barbetta Sites',
-    description: 'Teste nome e cor da sua empresa em um modelo da Barbetta Sites e compartilhe a prévia.',
+    title: 'Prévia com a sua marca | Barbetta Sistemas',
+    description: 'Teste nome e cor da sua empresa em um modelo da Barbetta Sistemas e compartilhe a prévia.',
     pathname: '/personalizar/',
     noindex: true,
     root: '../',
@@ -266,7 +279,7 @@ function comparisonArticle(model) {
 
 export function modelsComparisonPage({ page, contactLink }) {
   return page({
-    title: 'Comparar modelos de sites | Barbetta Sites',
+    title: 'Comparar modelos de sites | Barbetta Sistemas',
     description: 'Escolha dois modelos de sites e compare as seções, simulações e integrações possíveis.',
     pathname: '/comparar/',
     root: '../',
@@ -291,8 +304,8 @@ export function modelsComparisonPage({ page, contactLink }) {
 
 export function portfolioPage({ page, contactLink }) {
   return page({
-    title: 'Projetos de clientes | Barbetta Sites',
-    description: 'Portfólio de projetos de sites da Barbetta Sites e acesso ao catálogo de demonstrações.',
+    title: 'Projetos de clientes | Barbetta Sistemas',
+    description: 'Portfólio de projetos de sites da Barbetta Sistemas e acesso ao catálogo de demonstrações.',
     pathname: '/projetos/',
     noindex: clientProjects.length === 0,
     root: '../',
@@ -308,7 +321,7 @@ export function portfolioPage({ page, contactLink }) {
             <dt>O resultado</dt><dd>${escapeHtml(project.outcome)}</dd>
           </dl>
           ${project.url ? `<a class="text-link" href="${escapeHtml(project.url)}" ${external}>Abrir o site</a>` : ''}
-        </article>`).join('')}</div>` : `<p class="tool-intro">Este espaço é reservado aos projetos que a Barbetta Sites publicar com autorização dos clientes.</p>
+        </article>`).join('')}</div>` : `<p class="tool-intro">Este espaço é reservado aos projetos que a Barbetta Sistemas publicar com autorização dos clientes.</p>
         <a class="button button-primary" href="../index.html#modelos">Explorar as demonstrações</a>`}
       </main>
       ${subpageFooter('../')}

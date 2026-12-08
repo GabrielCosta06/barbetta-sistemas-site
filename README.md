@@ -1,6 +1,6 @@
-# Barbetta Sites
+# Barbetta Sistemas
 
-Site institucional com catálogo de cinco demonstrações e uma apresentação do serviço de criação sob medida. As empresas apresentadas nos modelos são fictícias.
+Site institucional da Barbetta Sistemas. Apresenta o desenvolvimento de sistemas sob medida para lojas, restaurantes e outros negócios, além de um catálogo de cinco demonstrações de sites. As empresas apresentadas nos modelos são fictícias.
 
 ## Abrir e editar
 
@@ -14,7 +14,7 @@ As páginas por setor e os escopos comerciais são definidos em `scripts/marketi
 
 ## Contato
 
-Os links comerciais abrem o WhatsApp no número configurado em `scripts/build.mjs`. A mensagem inicial acompanha o contexto da página, como o nome do modelo ou o pedido de site sob medida.
+Os links comerciais abrem o WhatsApp no número configurado em `scripts/build.mjs`. A mensagem inicial acompanha o contexto da página, como o setor, o nome do modelo ou o pedido de um sistema sob medida.
 
 Quando o domínio próprio estiver conectado e verificado, ajuste `site.origin` em `scripts/marketing.mjs`. Preencha `site.email` com um endereço comercial ativo. Reconstrua e publique para atualizar os links canônicos, o sitemap e os contatos exibidos.
 

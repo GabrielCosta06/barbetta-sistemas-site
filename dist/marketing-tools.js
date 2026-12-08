@@ -52,7 +52,7 @@ if (brandTool) {
     shareLink.href = url.href;
 
     const message = new URL(contact.href);
-    message.searchParams.set('text', `Olá, Barbetta Sites! Quero um orçamento para o modelo ${selection}${name ? ` com a marca ${name}` : ''} e a cor ${color}.`);
+    message.searchParams.set('text', `Olá, Barbetta Sistemas! Quero um orçamento para o modelo ${selection}${name ? ` com a marca ${name}` : ''} e a cor ${color}.`);
     contact.href = message.href;
   }
 

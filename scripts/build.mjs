@@ -8,13 +8,13 @@ const source = new URL('../src/', import.meta.url);
 const assetNames = new Set(await readdir(new URL('assets/', source)));
 const categories = [...new Set(models.map(model => model.category))];
 const restaurant = models.find(model => model.id === restaurantOffer.modelId);
-const brand = '<a class="brand" href="#inicio" aria-label="Barbetta Sites, início"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sites</a>';
+const brand = '<a class="brand" href="#inicio" aria-label="Barbetta Sistemas, início"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sistemas</a>';
 const phone = '+55 (19) 99836-8671';
 const whatsapp = message => `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
-const contactLink = whatsapp('Olá, Barbetta Sites! Quero conversar sobre um site para a minha empresa.');
-const customLink = whatsapp('Olá, Barbetta Sites! Quero conversar sobre um site 100% personalizado para a minha empresa.');
-const faqLink = whatsapp('Olá, Barbetta Sites! Tenho uma dúvida antes de contratar um site.');
-const sectorRequest = whatsapp('Olá, Barbetta Sites! Quero sugerir um modelo para o seguinte setor: ');
+const contactLink = whatsapp('Olá, Barbetta Sistemas! Quero conversar sobre um projeto para a minha empresa.');
+const systemLink = whatsapp('Olá, Barbetta Sistemas! Quero um orçamento para um sistema sob medida para a minha empresa.');
+const faqLink = whatsapp('Olá, Barbetta Sistemas! Tenho uma dúvida antes de começar um projeto.');
+const sectorRequest = whatsapp('Olá, Barbetta Sistemas! Quero sugerir um modelo para o seguinte setor: ');
 const chatIcon = `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
   <path d="M26.6 15.7a10.6 10.6 0 0 1-15.4 9.5l-5.7 1.6 1.5-5.6a10.6 10.6 0 1 1 19.6-5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
   <path d="M12.7 10.7c-.3-.7-.6-.7-.9-.7-.8 0-1.5.8-1.7 1.5-.8 2.8 3 7.3 5.8 8.6 1.3.6 3 .9 3.9.1.4-.3.7-1 .7-1.6 0-.2-.1-.4-.5-.6l-2.1-1.1c-.3-.1-.5-.1-.7.2l-.8.9c-.2.2-.4.2-.8 0-1.4-.6-2.6-1.7-3.3-3-.1-.3-.1-.5.1-.7l.6-.7c.2-.3.3-.5.1-.8l-.4-2.1Z" fill="currentColor"/>
@@ -45,7 +45,7 @@ function page({ title, description, body, root = '', className = '', script, pat
   <link rel="canonical" href="${canonical}">${noindex ? '\n  <meta name="robots" content="noindex,follow">' : ''}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Barbetta Sites">
+  <meta property="og:site_name" content="Barbetta Sistemas">
   <meta property="og:title" content="${safeTitle}">
   <meta property="og:description" content="${safeDescription}">
   <meta property="og:url" content="${canonical}">
@@ -76,10 +76,16 @@ function heroArtwork() {
     <span class="spark">✦</span>
     <div class="browser browser-main">
       <div class="browser-bar"><i></i><i></i><i></i></div>
-      <div class="browser-scene">
-        ${photo('vertice.jpg', { sizes: '(max-width: 760px) 78vw, 41vw', priority: true })}
-        <div class="mock-header"><i></i><span><i></i><i></i><i></i></span></div>
-        <div class="mock-lines"><i></i><i></i><i></i></div>
+      <div class="browser-scene mock-system">
+        <small>Exemplo de painel</small>
+        <strong>Pedidos do dia</strong>
+        <div class="mock-metrics">
+          <span><b>12</b>Recebidos</span>
+          <span><b>4</b>Em preparo</span>
+          <span><b>8</b>Prontos</span>
+        </div>
+        <div class="mock-order"><span>Pedido 021</span><span>Em preparo</span></div>
+        <div class="mock-order"><span>Pedido 020</span><span>Pronto</span></div>
       </div>
     </div>
     <div class="browser browser-small">
@@ -192,7 +198,7 @@ function projectOptions() {
           <h3>Criar um site do zero</h3>
           <p>Escolha esta opção quando o site pede páginas, navegação ou recursos específicos. A estrutura parte das necessidades da sua empresa.</p>
           <p class="choice-example"><strong>Exemplo</strong> Uma indústria que precisa organizar produtos por linha e receber pedidos de cotação.</p>
-          <a class="button button-primary" href="#sob-medida">Entender o projeto sob medida</a>
+          <a class="button button-primary" href="${whatsapp('Olá, Barbetta Sistemas! Quero conversar sobre um site sob medida para a minha empresa.')}" ${external}>Pedir um site sob medida</a>
         </article>
       </div>
       <a class="text-link process-link" href="#escopos">Ver os escopos de referência</a>
@@ -215,7 +221,7 @@ function referenceOffers() {
           <ul>${offer.included.map(item => `<li>${item}</li>`).join('')}</ul>
           <h4>Opcionais</h4>
           <ul>${offer.optional.map(item => `<li>${item}</li>`).join('')}</ul>
-          <a class="text-link" href="${whatsapp(`Olá, Barbetta Sites! Quero uma proposta para o escopo ${offer.title.toLowerCase()}.`)}" ${external}>Pedir proposta de ${offer.title.toLowerCase()}</a>
+          <a class="text-link" href="${whatsapp(`Olá, Barbetta Sistemas! Quero uma proposta para o escopo ${offer.title.toLowerCase()}.`)}" ${external}>Pedir proposta de ${offer.title.toLowerCase()}</a>
         </article>`).join('')}
       </div>
     </div>
@@ -227,20 +233,20 @@ function processSteps() {
     <div class="wrap">
       <div class="section-intro" data-enter>
         <h2 id="process-title">Como funciona a contratação</h2>
-        <p>O caminho da primeira conversa até o site no ar.</p>
+        <p>Da primeira conversa até a entrega do seu projeto.</p>
       </div>
       <ol class="process-steps">
         <li>
           <h3><a href="${contactLink}" ${external}>Conversa no WhatsApp</a></h3>
-          <p>Conte sobre sua empresa e o que o site precisa fazer. Se gostou de um modelo, diga qual.</p>
+          <p>Conte o que sua empresa precisa organizar, automatizar ou apresentar aos clientes. Se já usa alguma ferramenta, diga qual.</p>
         </li>
         <li>
           <h3>Proposta</h3>
-          <p>Você recebe uma proposta com as páginas, os recursos, o valor e o prazo para revisar antes de aprovar.</p>
+          <p>Você recebe uma proposta com os recursos, as integrações combinadas, o valor e o prazo.</p>
         </li>
         <li>
           <h3>Criação</h3>
-          <p>Com a proposta aprovada, criamos o site e enviamos uma prévia para sua revisão antes de publicar.</p>
+          <p>Com a proposta aprovada, desenvolvemos o projeto e enviamos uma prévia para sua equipe testar antes da entrega.</p>
         </li>
       </ol>
       <a class="text-link process-link" href="#duvidas">Ver dúvidas frequentes</a>
@@ -250,11 +256,12 @@ function processSteps() {
 
 function frequentQuestions() {
   const questions = [
+    ['Vocês integram ferramentas que já usamos?', 'Podemos avaliar a integração com seu sistema de vendas, estoque ou agenda. Na proposta, indicamos quais conexões são viáveis e o que elas exigem.'],
     ['Preciso já ter um domínio?', 'Se você já tem um domínio, podemos usar esse endereço no novo site. Se precisa registrar um, conversamos sobre o nome, a titularidade, o acesso à conta e a renovação antes de fechar.'],
     ['Como funciona a hospedagem?', 'Na proposta, indicamos onde o site ficará hospedado, quem vai administrar o serviço e quais custos e renovações se aplicam. Se você já tem hospedagem, avaliamos se ela atende ao projeto.'],
     ['A manutenção está incluída?', 'A proposta descreve o suporte combinado após a publicação. Manutenção recorrente, backups e atualizações técnicas podem entrar no escopo conforme o projeto.'],
     ['Como faço para atualizar textos e fotos?', 'Se você pretende editar o conteúdo com frequência, podemos prever um painel de edição. A proposta indica quais partes você poderá atualizar e como solicitar outras alterações.'],
-    ['O que preciso preparar para começar?', 'Tenha em mente o objetivo do site e os serviços ou produtos que quer apresentar. Separe o logotipo, as fotos, os textos e as referências que já tiver. Na conversa inicial, combinamos quem prepara os materiais que faltarem.'],
+    ['O que preciso preparar para começar?', 'Explique a rotina que você quer melhorar, quem participa dela e quais ferramentas usa hoje. Se o projeto for um site, compartilhe o conteúdo e as referências que já tiver.'],
   ];
 
   return `<section class="faq" id="duvidas" aria-labelledby="faq-title">
@@ -275,8 +282,8 @@ function frequentQuestions() {
 
 function homepage() {
   return page({
-    title: 'Barbetta Sites | Sites profissionais para empresas',
-    description: 'Conheça cinco modelos de sites para empresas ou comece um projeto 100% personalizado com a Barbetta Sites.',
+    title: 'Barbetta Sistemas | Sistemas sob medida para empresas',
+    description: 'Desenvolvimento de sistemas para varejo, restaurantes e outros negócios. Organize pedidos, estoque, agendamentos e rotinas. Também criamos sites e catálogos.',
     script: 'site.js',
     body: `
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -286,8 +293,8 @@ function homepage() {
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
       <a href="#inicio" aria-current="location">Início</a>
-      <a href="#modelos">Modelos</a>
-      <a href="#sob-medida">Sob medida</a>
+      <a href="#sob-medida">Sistemas</a>
+      <a href="#modelos">Modelos de sites</a>
       <a href="#como-funciona">Como funciona</a>
     </nav>
     <a class="button button-outline header-action" href="${contactLink}" ${external}>Chamar no WhatsApp</a>
@@ -296,21 +303,35 @@ function homepage() {
 <main id="conteudo">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title"><span>Seu negócio online,</span> <em>pronto para receber contatos.</em></h1>
-      <p>Apresente seus serviços, produtos ou cardápio em um site com contato direto pelo WhatsApp. Adapte um modelo ou crie seu site sob medida.</p>
+      <h1 id="hero-title"><span>Sistemas sob medida</span> <em>para o seu negócio.</em></h1>
+      <p>Desenvolvemos sistemas para lojas, restaurantes e empresas que precisam organizar pedidos, estoque, agendamentos e rotinas internas. Também criamos sites e catálogos.</p>
       <div class="actions">
         <a class="button button-primary" href="${contactLink}" ${external}>Pedir orçamento no WhatsApp</a>
-        <a class="button button-outline" href="#modelos">Explorar modelos</a>
+        <a class="button button-outline" href="#sob-medida">Ver soluções</a>
       </div>
-      <a class="text-link hero-sector-link" href="segmentos/gastronomia/index.html">Tenho um restaurante</a>
       <button class="motion-toggle" type="button" hidden>Ativar animações</button>
     </div>
     ${heroArtwork()}
   </section>
+  <section class="custom" id="sob-medida" aria-labelledby="custom-title">
+    <div class="wrap custom-layout">
+      <div class="custom-copy" data-enter>
+        <h2 id="custom-title">Sistemas para o <em>dia a dia da empresa.</em></h2>
+        <p>Partimos de como sua equipe trabalha hoje para definir o que vale centralizar, automatizar ou integrar.</p>
+        <ul class="deliverables">
+          <li><span><a class="text-link" href="segmentos/lojas/index.html#sistemas">Lojas e varejo</a> · Estoque, pedidos e cadastros de produtos.</span></li>
+          <li><span><a class="text-link" href="segmentos/gastronomia/index.html#sistemas">Restaurantes</a> · Pedidos, reservas e rotinas de atendimento.</span></li>
+          <li><span>Outros negócios · Agendamentos, portais para clientes, relatórios e fluxos internos.</span></li>
+        </ul>
+        <a class="button button-primary" href="${systemLink}" ${external}>Pedir um sistema sob medida</a>
+      </div>
+      ${projectArtwork()}
+    </div>
+  </section>
   <section class="catalog" id="modelos" aria-labelledby="catalog-title">
     <div class="wrap">
       <div class="section-intro" data-enter>
-        <h2 id="catalog-title">Encontre seu ponto de partida.</h2>
+        <h2 id="catalog-title">Demonstrações de sites</h2>
         <p>Explore cinco demonstrações e encontre um modelo pelo objetivo do site ou pelo setor da sua empresa.</p>
       </div>
       <div class="catalog-filters">
@@ -345,29 +366,14 @@ function homepage() {
   </section>
   ${comparison()}
   ${projectOptions()}
-  <section class="custom" id="sob-medida" aria-labelledby="custom-title">
-    <div class="wrap custom-layout">
-      <div class="custom-copy" data-enter>
-        <h2 id="custom-title">Seu site, <em>do zero.</em></h2>
-        <p>Um projeto 100% personalizado para a sua empresa. Definimos juntos o que o site precisa fazer e desenhamos cada página para a sua marca.</p>
-        <ul class="deliverables">
-          <li>Estrutura e conteúdo</li>
-          <li>Design para a sua marca</li>
-          <li>Desenvolvimento responsivo</li>
-        </ul>
-        <a class="button button-primary" href="${customLink}" ${external}>Pedir um site sob medida</a>
-      </div>
-      ${projectArtwork()}
-    </div>
-  </section>
   ${referenceOffers()}
   ${processSteps()}
   ${frequentQuestions()}
   <section class="contact" id="orcamento" aria-labelledby="contact-title">
     <div class="wrap contact-layout" data-enter>
       <div class="section-intro">
-        <h2 id="contact-title">Vamos criar <em>seu site?</em></h2>
-        <p>Me chama no WhatsApp e me conta o que a sua empresa precisa. A gente pode adaptar um dos modelos ou criar seu site do zero.</p>${site.email ? `\n        <p><a class="text-link" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></p>` : ''}
+        <h2 id="contact-title">Vamos conversar sobre <em>seu projeto?</em></h2>
+        <p>Conte o que sua empresa quer organizar ou melhorar. A partir da conversa, podemos propor um sistema, um site ou um projeto que reúna os dois.</p>${site.email ? `\n        <p><a class="text-link" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></p>` : ''}
       </div>
       <a class="whatsapp-card" href="${contactLink}" ${external} data-loop>
         <span class="whatsapp-icon">${chatIcon}</span>
@@ -376,12 +382,12 @@ function homepage() {
     </div>
   </section>
 </main>
-<a class="floating-contact" href="${contactLink}" ${external} aria-label="Chamar a Barbetta Sites no WhatsApp" hidden>${chatIcon}<span>WhatsApp</span></a>
+<a class="floating-contact" href="${contactLink}" ${external} aria-label="Chamar a Barbetta Sistemas no WhatsApp" hidden>${chatIcon}<span>WhatsApp</span></a>
 <footer class="site-footer">
   <div class="wrap footer-layout">
     ${brand}
-    <p>Sites profissionais para empresas.</p>
-    <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#orcamento">Contato</a></nav>
+    <p>Sistemas sob medida, sites e catálogos para empresas.</p>
+    <nav aria-label="Navegação do rodapé"><a href="#sob-medida">Sistemas</a><a href="#modelos">Modelos de sites</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#orcamento">Contato</a></nav>
     ${clientProjects.length ? '<a class="text-link portfolio-link" href="projetos/index.html">Projetos de clientes</a>' : '<a class="text-link portfolio-link" href="segmentos/gastronomia/index.html">Sites para restaurantes</a>'}
     <button class="motion-toggle" type="button" hidden>Ativar animações</button>
   </div>
@@ -419,11 +425,11 @@ function modelScope(model, quote) {
 function demoPage(model) {
   const catalog = '../../index.html';
   const isRestaurant = model.id === restaurantOffer.modelId;
-  const quote = whatsapp(isRestaurant ? restaurantOffer.quoteMessage : `Olá, Barbetta Sites! Gostei do modelo ${model.brand} e quero adaptá-lo para a minha empresa.`);
+  const quote = whatsapp(isRestaurant ? restaurantOffer.quoteMessage : `Olá, Barbetta Sistemas! Gostei do modelo ${model.brand} e quero adaptá-lo para a minha empresa.`);
   const quoteLabel = isRestaurant ? restaurantOffer.quoteLabel : 'Quero este modelo';
   return page({
-    title: `${model.brand} | Demonstração Barbetta Sites`,
-    description: `Demonstração de site para ${model.category.toLowerCase()} desenvolvida pela Barbetta Sites.`,
+    title: `${model.brand} | Demonstração Barbetta Sistemas`,
+    description: `Demonstração de site para ${model.category.toLowerCase()} desenvolvida pela Barbetta Sistemas.`,
     script: 'demo.js',
     sharing: true,
     root: '../../',

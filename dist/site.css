@@ -87,8 +87,14 @@ img { display: block; max-width: 100%; }
 .browser-bar { display: flex; align-items: center; gap: .28rem; flex: 0 0 clamp(.84rem, 1.7vw, 1.55rem); padding-inline: .85rem; background: linear-gradient(90deg, #d0b5ff, #aa86fa); }
 .browser-bar i, .wire-bar i { width: clamp(.26rem, .56vw, .46rem); aspect-ratio: 1; border-radius: 50%; background: #17152d; }
 .browser-scene { position: relative; flex: 1; min-height: 0; }
-.browser-main img { position: absolute; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 61%; filter: grayscale(1) brightness(.87); }
-.browser-main .browser-scene::after { position: absolute; inset: 0; content: ""; background: linear-gradient(146deg, rgb(0 0 0 / 75%), transparent 62%); }
+.mock-system { padding: 5% 6%; background: linear-gradient(145deg, #201735, #0f1022); }
+.mock-system small { color: var(--muted); font-size: clamp(.59rem, 1vw, .85rem); }
+.mock-system > strong { display: block; font: 750 clamp(1rem, 2.4vw, 2.1rem)/1.12 var(--heading); }
+.mock-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4%; margin: 5% 0; }
+.mock-metrics span { padding: 7% 10%; border: 1px solid #665089; border-radius: .55rem; background: #27203d; font-size: clamp(.56rem, 1.2vw, 1rem); }
+.mock-metrics b { display: block; color: var(--accent); font: 750 clamp(.95rem, 2.2vw, 1.95rem)/1.15 var(--heading); }
+.mock-order { display: flex; justify-content: space-between; padding: 2% 0 2% 34%; border-bottom: 1px solid #4b3b62; font-size: clamp(.55rem, 1.12vw, .95rem); }
+.mock-order span:last-child { color: var(--accent); }
 .mock-header { position: absolute; z-index: 1; top: 7%; right: 7%; left: 6.25%; display: flex; justify-content: space-between; align-items: center; }
 .mock-header i, .mock-lines i { display: block; background: #f3f1f7; }
 .mock-header > i { width: 10%; height: clamp(2px, .34vw, 5px); }
@@ -357,7 +363,6 @@ h2 { font-size: clamp(2.15rem, 4.2vw, 3.85rem); line-height: 1.04; }
 .segment-details { margin-top: clamp(3rem, 7vw, 6rem); }
 .segment-details > .text-link { display: inline-block; margin-top: 1.35rem; }
 .segment-grid p { margin-top: .55rem; }
-.hero-sector-link { display: inline-block; margin-top: 1.2rem; }
 .review-card { max-width: 48rem; }
 .review-card p { margin: .8rem 0 1.25rem; }
 .restaurant-guide > section { max-width: 48rem; margin-top: 2.25rem; }
