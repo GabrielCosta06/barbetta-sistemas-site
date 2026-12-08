@@ -1,7 +1,7 @@
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { goals, models } from './modelos.mjs';
-import { clientProjects, offers, orderDemo, restaurantOffer, sectors, site } from './marketing.mjs';
-import { escapeHtml, external, modelsComparisonPage, ordersDemoPage, portfolioPage, previewPage, restaurantGuidePage, sectorPage, shareControl } from './paginas.mjs';
+import { clientProjects, inventoryDemo, offers, orderDemo, restaurantOffer, sectors, site } from './marketing.mjs';
+import { escapeHtml, external, inventoryDemoPage, modelsComparisonPage, ordersDemoPage, portfolioPage, previewPage, restaurantGuidePage, sectorPage, shareControl } from './paginas.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const source = new URL('../src/', import.meta.url);
@@ -256,6 +256,7 @@ function processSteps() {
 
 function frequentQuestions() {
   const questions = [
+    ['Como funciona um piloto?', 'Escolhemos uma rotina para testar com sua equipe e combinamos a entrega, o prazo, o valor e como avaliar o resultado. A proposta pode incluir implantação e treinamento, com suporte contínuo cotado à parte.'],
     ['Vocês integram ferramentas que já usamos?', 'Podemos avaliar a integração com seu sistema de vendas, estoque ou agenda. Na proposta, indicamos quais conexões são viáveis e o que elas exigem.'],
     ['Preciso já ter um domínio?', 'Se você já tem um domínio, podemos usar esse endereço no novo site. Se precisa registrar um, conversamos sobre o nome, a titularidade, o acesso à conta e a renovação antes de fechar.'],
     ['Como funciona a hospedagem?', 'Na proposta, indicamos onde o site ficará hospedado, quem vai administrar o serviço e quais custos e renovações se aplicam. Se você já tem hospedagem, avaliamos se ela atende ao projeto.'],
@@ -323,7 +324,10 @@ function homepage() {
           <li><span><a class="text-link" href="segmentos/gastronomia/index.html#sistemas">Restaurantes</a> · Pedidos, reservas e rotinas de atendimento.</span></li>
           <li><span>Outros negócios · Agendamentos, portais para clientes, relatórios e fluxos internos.</span></li>
         </ul>
-        <a class="button button-primary" href="${systemLink}" ${external}>Pedir um sistema sob medida</a>
+        <div class="actions">
+          <a class="button button-primary" href="${systemLink}" ${external}>Pedir um sistema sob medida</a>
+          <a class="text-link" href="${inventoryDemo.path}index.html">Testar painel de estoque</a>
+        </div>
       </div>
       ${projectArtwork()}
     </div>
@@ -507,6 +511,7 @@ const routes = [
   { path: 'comparar/', html: modelsComparisonPage(newPages) },
   { path: 'personalizar/', html: previewPage(newPages), index: false },
   { path: orderDemo.path, html: ordersDemoPage(newPages) },
+  { path: inventoryDemo.path, html: inventoryDemoPage(newPages) },
   { path: restaurantOffer.guidePath, html: restaurantGuidePage(newPages) },
   { path: 'projetos/', html: portfolioPage(newPages), index: clientProjects.length > 0 },
 ];

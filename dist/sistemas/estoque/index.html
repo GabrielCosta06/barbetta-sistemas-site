@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teste entradas, saídas e reservas em um painel de estoque para lojas. Veja o saldo disponível e os produtos que precisam de reposição.">
+  <meta name="theme-color" content="#090c17">
+  <title>Painel de estoque | Barbetta Sistemas</title>
+  <link rel="canonical" href="https://barbetta-sistemas.gabriexop.chatgpt.site/sistemas/estoque/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Barbetta Sistemas">
+  <meta property="og:title" content="Painel de estoque | Barbetta Sistemas">
+  <meta property="og:description" content="Teste entradas, saídas e reservas em um painel de estoque para lojas. Veja o saldo disponível e os produtos que precisam de reposição.">
+  <meta property="og:url" content="https://barbetta-sistemas.gabriexop.chatgpt.site/sistemas/estoque/">
+  <meta property="og:image" content="https://barbetta-sistemas.gabriexop.chatgpt.site/assets/share/barbetta.jpg">
+  <meta property="og:image:alt" content="Painel de estoque | Barbetta Sistemas">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../transitions.css">
+  <script src="../../navigation.js" blocking="render"></script>
+  <script src="../../inventory-demo.js" defer></script>
+  <script src="../../lead-source.js" defer></script>
+</head>
+<body class="">
+
+      <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="subpage-header">
+      <div class="wrap subpage-nav">
+        <a class="brand" href="../../index.html#inicio"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sistemas</a>
+        <nav aria-label="Navegação principal">
+          <a class="text-link" href="../../index.html#modelos">Catálogo</a>
+
+        </nav>
+      </div>
+    </header>
+      <main id="conteudo" class="wrap subpage system-demo">
+        <a class="text-link" href="../../segmentos/lojas/index.html#sistemas">Sistemas para lojas</a>
+        <header class="system-demo-heading">
+          <div>
+            <h1>Painel de estoque</h1>
+            <p class="tool-intro">Registre entradas, saídas e reservas fictícias. Veja o que está disponível para vender e o que precisa de reposição.</p>
+          </div>
+          <a class="button button-primary" href="https://wa.me/5519998368671?text=Ol%C3%A1%2C%20Barbetta%20Sistemas!%20Testei%20o%20painel%20de%20estoque%20e%20quero%20conversar%20sobre%20controle%20de%20estoque%20e%20reservas%20para%20a%20minha%20loja." target="_blank" rel="noopener">Quero esse controle na minha loja</a>
+        </header>
+        <p data-inventory-fallback>Ative o JavaScript para testar o painel.</p>
+        <div data-inventory-demo hidden>
+          <section class="system-demo-compose" aria-labelledby="inventory-form-title">
+            <div class="system-demo-section-heading">
+              <h2 id="inventory-form-title">Movimentar estoque</h2>
+              <button class="text-link" type="button" data-reset-inventory>Reiniciar demonstração</button>
+            </div>
+            <form class="system-demo-form inventory-entry-form" data-inventory-form>
+              <label>Produto
+                <select name="product" required>
+                  <option value="CAM-P">Camiseta básica P</option>
+                  <option value="CAM-M">Camiseta básica M</option>
+                  <option value="JEA-40">Calça jeans 40</option>
+                  <option value="TEN-38">Tênis branco 38</option>
+                </select>
+              </label>
+              <label>Movimentação
+                <select name="movement" required>
+                  <option value="receipt">Entrada de mercadoria</option>
+                  <option value="sale">Saída sem reserva</option>
+                  <option value="reserve">Reservar unidades</option>
+                  <option value="release">Liberar reserva</option>
+                  <option value="fulfill">Confirmar retirada reservada</option>
+                </select>
+              </label>
+              <label>Quantidade <input name="quantity" type="number" value="1" min="1" max="1000" required></label>
+              <button class="button button-primary" type="submit">Registrar movimentação</button>
+            </form>
+            <p class="system-demo-feedback" role="status" data-inventory-feedback></p>
+          </section>
+          <section class="stock-section" aria-labelledby="stock-title">
+            <div class="system-demo-section-heading">
+              <h2 id="stock-title">Produtos</h2>
+              <p data-inventory-summary></p>
+            </div>
+            <p class="stock-description">O saldo disponível é o total em estoque menos as unidades reservadas.</p>
+            <div class="stock-grid">
+              <article class="stock-card" data-stock-product="CAM-P" data-total="12" data-reserved="2" data-minimum="4">
+                <p class="stock-sku">CAM-P</p>
+                <h3>Camiseta básica P</h3>
+                <dl>
+                  <div><dt>Total</dt><dd data-stock-total></dd></div>
+                  <div><dt>Reservado</dt><dd data-stock-reserved></dd></div>
+                  <div><dt>Disponível</dt><dd data-stock-available></dd></div>
+                </dl>
+                <div class="stock-card-footer"><span data-stock-status></span><span>Mínimo: 4</span></div>
+              </article>
+              <article class="stock-card" data-stock-product="CAM-M" data-total="6" data-reserved="3" data-minimum="3">
+                <p class="stock-sku">CAM-M</p>
+                <h3>Camiseta básica M</h3>
+                <dl>
+                  <div><dt>Total</dt><dd data-stock-total></dd></div>
+                  <div><dt>Reservado</dt><dd data-stock-reserved></dd></div>
+                  <div><dt>Disponível</dt><dd data-stock-available></dd></div>
+                </dl>
+                <div class="stock-card-footer"><span data-stock-status></span><span>Mínimo: 3</span></div>
+              </article>
+              <article class="stock-card" data-stock-product="JEA-40" data-total="8" data-reserved="1" data-minimum="2">
+                <p class="stock-sku">JEA-40</p>
+                <h3>Calça jeans 40</h3>
+                <dl>
+                  <div><dt>Total</dt><dd data-stock-total></dd></div>
+                  <div><dt>Reservado</dt><dd data-stock-reserved></dd></div>
+                  <div><dt>Disponível</dt><dd data-stock-available></dd></div>
+                </dl>
+                <div class="stock-card-footer"><span data-stock-status></span><span>Mínimo: 2</span></div>
+              </article>
+              <article class="stock-card" data-stock-product="TEN-38" data-total="2" data-reserved="2" data-minimum="1">
+                <p class="stock-sku">TEN-38</p>
+                <h3>Tênis branco 38</h3>
+                <dl>
+                  <div><dt>Total</dt><dd data-stock-total></dd></div>
+                  <div><dt>Reservado</dt><dd data-stock-reserved></dd></div>
+                  <div><dt>Disponível</dt><dd data-stock-available></dd></div>
+                </dl>
+                <div class="stock-card-footer"><span data-stock-status></span><span>Mínimo: 1</span></div>
+              </article>
+            </div>
+          </section>
+          <section class="stock-section" aria-labelledby="stock-history-title">
+            <div class="system-demo-section-heading">
+              <h2 id="stock-history-title">Últimas movimentações</h2>
+            </div>
+            <p class="stock-description" data-stock-empty>Nenhuma movimentação nesta demonstração.</p>
+            <ol class="stock-history" data-stock-history></ol>
+          </section>
+        </div>
+      </main>
+      <footer class="site-footer">
+    <div class="wrap footer-layout">
+      <a class="brand" href="../../index.html#inicio">Barbetta Sistemas</a>
+      <nav aria-label="Navegação do rodapé">
+        <a href="../../index.html#modelos">Modelos</a>
+        <a href="../../index.html#escopos">Escopos</a>
+        <a href="../../index.html#duvidas">Dúvidas</a>
+
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

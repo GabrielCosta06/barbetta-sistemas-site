@@ -1,5 +1,5 @@
 import { goals, models } from './modelos.mjs';
-import { clientProjects, orderDemo, restaurantOffer, sectors, site } from './marketing.mjs';
+import { clientProjects, inventoryDemo, orderDemo, restaurantOffer, sectors, site } from './marketing.mjs';
 
 const palette = {
   terra: '#E5D49A',
@@ -87,7 +87,7 @@ export function sectorPage(model, { page, whatsapp, photo }) {
             ${sector.sections.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('')}
           </div>
           <a class="text-link" href="${root}personalizar/index.html?modelo=${model.id}">Testar o modelo com minha marca</a>
-        </section>${isRetail ? systemSection(whatsapp, 'Sistemas sob medida para lojas', 'Organize cadastro de produtos, controle de estoque e acompanhamento de pedidos em um fluxo adequado à sua equipe. Podemos avaliar o que precisa conversar com o caixa, o e-commerce ou as ferramentas que a loja já usa.', 'Quero conversar sobre um sistema para a minha loja.') : ''}
+        </section>${isRetail ? systemSection(whatsapp, 'Sistemas sob medida para lojas', 'Organize cadastro de produtos, controle de estoque e acompanhamento de pedidos em um fluxo adequado à sua equipe. Podemos avaliar o que precisa conversar com o caixa, o e-commerce ou as ferramentas que a loja já usa.', 'Quero conversar sobre um sistema para a minha loja.', `${root}${inventoryDemo.path}index.html`) : ''}
       </main>
       ${subpageFooter(root)}
     `,
@@ -170,9 +170,9 @@ export function ordersDemoPage({ page, whatsapp }) {
     script: 'orders-demo.js',
     body: `
       ${subpageHeader(root)}
-      <main id="conteudo" class="wrap subpage orders-demo">
+      <main id="conteudo" class="wrap subpage system-demo">
         <a class="text-link" href="${root}segmentos/gastronomia/index.html#sistemas">Sistemas para restaurantes</a>
-        <header class="orders-heading">
+        <header class="system-demo-heading">
           <div>
             <h1>${orderDemo.title}</h1>
             <p class="tool-intro">Adicione um pedido fictício e acompanhe cada etapa, do recebimento até ficar pronto.</p>
@@ -181,12 +181,12 @@ export function ordersDemoPage({ page, whatsapp }) {
         </header>
         <p data-orders-fallback>Ative o JavaScript para testar o painel.</p>
         <div data-orders-demo hidden>
-          <section class="orders-compose" aria-labelledby="orders-form-title">
-            <div class="orders-section-heading">
+          <section class="system-demo-compose" aria-labelledby="orders-form-title">
+            <div class="system-demo-section-heading">
               <h2 id="orders-form-title">Novo pedido</h2>
               <button class="text-link" type="button" data-reset-orders>Reiniciar demonstração</button>
             </div>
-            <form class="orders-form" data-order-form>
+            <form class="system-demo-form order-entry-form" data-order-form>
               <label>Item
                 <select name="item" required>
                   <option>Hambúrguer da casa</option>
@@ -205,10 +205,10 @@ export function ordersDemoPage({ page, whatsapp }) {
               </label>
               <button class="button button-primary" type="submit">Adicionar pedido</button>
             </form>
-            <p class="orders-feedback" role="status" data-order-status></p>
+            <p class="system-demo-feedback" role="status" data-order-status></p>
           </section>
           <section class="orders-queue" aria-labelledby="orders-queue-title">
-            <div class="orders-section-heading">
+            <div class="system-demo-section-heading">
               <h2 id="orders-queue-title">Pedidos do dia</h2>
               <p data-pending-orders></p>
             </div>
@@ -235,6 +235,85 @@ export function ordersDemoPage({ page, whatsapp }) {
               <button class="button button-outline" type="button" data-advance-order></button>
             </article>
           </template>
+        </div>
+      </main>
+      ${subpageFooter(root)}`.replace(/^[ \t]+$/gm, ''),
+  });
+}
+
+export function inventoryDemoPage({ page, whatsapp }) {
+  const root = '../../';
+  const quote = whatsapp(inventoryDemo.quoteMessage);
+  return page({
+    title: `${inventoryDemo.title} | Barbetta Sistemas`,
+    description: 'Teste entradas, saídas e reservas em um painel de estoque para lojas. Veja o saldo disponível e os produtos que precisam de reposição.',
+    pathname: `/${inventoryDemo.path}`,
+    root,
+    script: 'inventory-demo.js',
+    body: `
+      ${subpageHeader(root)}
+      <main id="conteudo" class="wrap subpage system-demo">
+        <a class="text-link" href="${root}segmentos/lojas/index.html#sistemas">Sistemas para lojas</a>
+        <header class="system-demo-heading">
+          <div>
+            <h1>${inventoryDemo.title}</h1>
+            <p class="tool-intro">Registre entradas, saídas e reservas fictícias. Veja o que está disponível para vender e o que precisa de reposição.</p>
+          </div>
+          <a class="button button-primary" href="${quote}" ${external}>Quero esse controle na minha loja</a>
+        </header>
+        <p data-inventory-fallback>Ative o JavaScript para testar o painel.</p>
+        <div data-inventory-demo hidden>
+          <section class="system-demo-compose" aria-labelledby="inventory-form-title">
+            <div class="system-demo-section-heading">
+              <h2 id="inventory-form-title">Movimentar estoque</h2>
+              <button class="text-link" type="button" data-reset-inventory>Reiniciar demonstração</button>
+            </div>
+            <form class="system-demo-form inventory-entry-form" data-inventory-form>
+              <label>Produto
+                <select name="product" required>
+                  ${inventoryDemo.products.map(product => `<option value="${product.id}">${product.name}</option>`).join('\n                  ')}
+                </select>
+              </label>
+              <label>Movimentação
+                <select name="movement" required>
+                  <option value="receipt">Entrada de mercadoria</option>
+                  <option value="sale">Saída sem reserva</option>
+                  <option value="reserve">Reservar unidades</option>
+                  <option value="release">Liberar reserva</option>
+                  <option value="fulfill">Confirmar retirada reservada</option>
+                </select>
+              </label>
+              <label>Quantidade <input name="quantity" type="number" value="1" min="1" max="1000" required></label>
+              <button class="button button-primary" type="submit">Registrar movimentação</button>
+            </form>
+            <p class="system-demo-feedback" role="status" data-inventory-feedback></p>
+          </section>
+          <section class="stock-section" aria-labelledby="stock-title">
+            <div class="system-demo-section-heading">
+              <h2 id="stock-title">Produtos</h2>
+              <p data-inventory-summary></p>
+            </div>
+            <p class="stock-description">O saldo disponível é o total em estoque menos as unidades reservadas.</p>
+            <div class="stock-grid">
+              ${inventoryDemo.products.map(product => `<article class="stock-card" data-stock-product="${product.id}" data-total="${product.total}" data-reserved="${product.reserved}" data-minimum="${product.minimum}">
+                <p class="stock-sku">${product.id}</p>
+                <h3>${product.name}</h3>
+                <dl>
+                  <div><dt>Total</dt><dd data-stock-total></dd></div>
+                  <div><dt>Reservado</dt><dd data-stock-reserved></dd></div>
+                  <div><dt>Disponível</dt><dd data-stock-available></dd></div>
+                </dl>
+                <div class="stock-card-footer"><span data-stock-status></span><span>Mínimo: ${product.minimum}</span></div>
+              </article>`).join('\n              ')}
+            </div>
+          </section>
+          <section class="stock-section" aria-labelledby="stock-history-title">
+            <div class="system-demo-section-heading">
+              <h2 id="stock-history-title">Últimas movimentações</h2>
+            </div>
+            <p class="stock-description" data-stock-empty>Nenhuma movimentação nesta demonstração.</p>
+            <ol class="stock-history" data-stock-history></ol>
+          </section>
         </div>
       </main>
       ${subpageFooter(root)}`.replace(/^[ \t]+$/gm, ''),

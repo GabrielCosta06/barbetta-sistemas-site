@@ -14,6 +14,8 @@ As páginas por setor e os escopos comerciais são definidos em `scripts/marketi
 
 O [painel de pedidos](dist/sistemas/pedidos/index.html) demonstra como cadastrar um pedido e avançar pelas etapas Recebido, Em preparo e Pronto. Os dados são fictícios e o quadro reinicia ao atualizar a página.
 
+O [painel de estoque](dist/sistemas/estoque/index.html) mostra entradas, saídas e reservas por produto, além do saldo disponível e dos itens para repor. Os saldos fictícios também reiniciam ao atualizar a página.
+
 ## Contato
 
 Os links comerciais abrem o WhatsApp no número configurado em `scripts/build.mjs`. A mensagem inicial acompanha o contexto da página, como o setor, o nome do modelo ou o pedido de um sistema sob medida.

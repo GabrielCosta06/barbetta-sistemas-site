@@ -21,6 +21,18 @@ export const orderDemo = {
   quoteMessage: 'Olá, Barbetta Sistemas! Testei o painel de pedidos e quero conversar sobre esse fluxo para o meu negócio.',
 };
 
+export const inventoryDemo = {
+  path: 'sistemas/estoque/',
+  title: 'Painel de estoque',
+  quoteMessage: 'Olá, Barbetta Sistemas! Testei o painel de estoque e quero conversar sobre controle de estoque e reservas para a minha loja.',
+  products: [
+    { id: 'CAM-P', name: 'Camiseta básica P', total: 12, reserved: 2, minimum: 4 },
+    { id: 'CAM-M', name: 'Camiseta básica M', total: 6, reserved: 3, minimum: 3 },
+    { id: 'JEA-40', name: 'Calça jeans 40', total: 8, reserved: 1, minimum: 2 },
+    { id: 'TEN-38', name: 'Tênis branco 38', total: 2, reserved: 2, minimum: 1 },
+  ],
+};
+
 export const sectors = {
   'terra-e-brasa': {
     id: 'gastronomia',
