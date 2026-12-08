@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teste um painel de pedidos para restaurantes. Registre um pedido fictício e acompanhe da chegada até ficar pronto.">
+  <meta name="theme-color" content="#090c17">
+  <title>Painel de pedidos | Barbetta Sistemas</title>
+  <link rel="canonical" href="https://barbetta-sistemas.gabriexop.chatgpt.site/sistemas/pedidos/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Barbetta Sistemas">
+  <meta property="og:title" content="Painel de pedidos | Barbetta Sistemas">
+  <meta property="og:description" content="Teste um painel de pedidos para restaurantes. Registre um pedido fictício e acompanhe da chegada até ficar pronto.">
+  <meta property="og:url" content="https://barbetta-sistemas.gabriexop.chatgpt.site/sistemas/pedidos/">
+  <meta property="og:image" content="https://barbetta-sistemas.gabriexop.chatgpt.site/assets/share/barbetta.jpg">
+  <meta property="og:image:alt" content="Painel de pedidos | Barbetta Sistemas">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../transitions.css">
+  <script src="../../navigation.js" blocking="render"></script>
+  <script src="../../orders-demo.js" defer></script>
+  <script src="../../lead-source.js" defer></script>
+</head>
+<body class="">
+
+      <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <header class="subpage-header">
+      <div class="wrap subpage-nav">
+        <a class="brand" href="../../index.html#inicio"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sistemas</a>
+        <nav aria-label="Navegação principal">
+          <a class="text-link" href="../../index.html#modelos">Catálogo</a>
+
+        </nav>
+      </div>
+    </header>
+      <main id="conteudo" class="wrap subpage orders-demo">
+        <a class="text-link" href="../../segmentos/gastronomia/index.html#sistemas">Sistemas para restaurantes</a>
+        <header class="orders-heading">
+          <div>
+            <h1>Painel de pedidos</h1>
+            <p class="tool-intro">Adicione um pedido fictício e acompanhe cada etapa, do recebimento até ficar pronto.</p>
+          </div>
+          <a class="button button-primary" href="https://wa.me/5519998368671?text=Ol%C3%A1%2C%20Barbetta%20Sistemas!%20Testei%20o%20painel%20de%20pedidos%20e%20quero%20conversar%20sobre%20esse%20fluxo%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero esse fluxo no meu negócio</a>
+        </header>
+        <p data-orders-fallback>Ative o JavaScript para testar o painel.</p>
+        <div data-orders-demo hidden>
+          <section class="orders-compose" aria-labelledby="orders-form-title">
+            <div class="orders-section-heading">
+              <h2 id="orders-form-title">Novo pedido</h2>
+              <button class="text-link" type="button" data-reset-orders>Reiniciar demonstração</button>
+            </div>
+            <form class="orders-form" data-order-form>
+              <label>Item
+                <select name="item" required>
+                  <option>Hambúrguer da casa</option>
+                  <option>Porção de batatas</option>
+                  <option>Prato do dia</option>
+                  <option>Suco natural</option>
+                </select>
+              </label>
+              <label>Quantidade <input name="quantity" type="number" value="1" min="1" max="20" required></label>
+              <label>Canal
+                <select name="channel" required>
+                  <option>Balcão</option>
+                  <option>Salão</option>
+                  <option>WhatsApp</option>
+                </select>
+              </label>
+              <button class="button button-primary" type="submit">Adicionar pedido</button>
+            </form>
+            <p class="orders-feedback" role="status" data-order-status></p>
+          </section>
+          <section class="orders-queue" aria-labelledby="orders-queue-title">
+            <div class="orders-section-heading">
+              <h2 id="orders-queue-title">Pedidos do dia</h2>
+              <p data-pending-orders></p>
+            </div>
+            <div class="orders-board">
+              <section class="orders-column" data-order-stage="received" aria-labelledby="orders-received">
+                <h3 id="orders-received">Recebido <span data-order-count></span></h3>
+                <div data-order-list></div>
+              </section>
+              <section class="orders-column" data-order-stage="preparing" aria-labelledby="orders-preparing">
+                <h3 id="orders-preparing">Em preparo <span data-order-count></span></h3>
+                <div data-order-list></div>
+              </section>
+              <section class="orders-column" data-order-stage="ready" aria-labelledby="orders-ready">
+                <h3 id="orders-ready">Pronto <span data-order-count></span></h3>
+                <div data-order-list></div>
+              </section>
+            </div>
+          </section>
+          <template data-order-card>
+            <article class="order-card" tabindex="-1">
+              <h4 data-order-label></h4>
+              <p data-order-item></p>
+              <p class="order-channel" data-order-channel></p>
+              <button class="button button-outline" type="button" data-advance-order></button>
+            </article>
+          </template>
+        </div>
+      </main>
+      <footer class="site-footer">
+    <div class="wrap footer-layout">
+      <a class="brand" href="../../index.html#inicio">Barbetta Sistemas</a>
+      <nav aria-label="Navegação do rodapé">
+        <a href="../../index.html#modelos">Modelos</a>
+        <a href="../../index.html#escopos">Escopos</a>
+        <a href="../../index.html#duvidas">Dúvidas</a>
+
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

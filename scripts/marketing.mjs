@@ -15,6 +15,12 @@ export const restaurantOffer = {
   guidePath: 'guias/quanto-custa-site-para-restaurante/',
 };
 
+export const orderDemo = {
+  path: 'sistemas/pedidos/',
+  title: 'Painel de pedidos',
+  quoteMessage: 'Olá, Barbetta Sistemas! Testei o painel de pedidos e quero conversar sobre esse fluxo para o meu negócio.',
+};
+
 export const sectors = {
   'terra-e-brasa': {
     id: 'gastronomia',

@@ -1,5 +1,5 @@
 import { goals, models } from './modelos.mjs';
-import { clientProjects, restaurantOffer, sectors, site } from './marketing.mjs';
+import { clientProjects, orderDemo, restaurantOffer, sectors, site } from './marketing.mjs';
 
 const palette = {
   terra: '#E5D49A',
@@ -94,13 +94,15 @@ export function sectorPage(model, { page, whatsapp, photo }) {
   });
 }
 
-function systemSection(whatsapp, title, description, message) {
+function systemSection(whatsapp, title, description, message, demoUrl) {
   const quote = whatsapp(`Olá, Barbetta Sistemas! ${message}`);
   return `<section class="wrap segment-details" id="sistemas" aria-labelledby="sistemas-title">
     <div class="offer-card review-card">
       <h2 id="sistemas-title">${title}</h2>
       <p>${description}</p>
-      <a class="button button-primary" href="${quote}" ${external}>Conversar sobre um sistema</a>
+      <div class="actions">${demoUrl ? `\n        <a class="button button-primary" href="${demoUrl}">Testar o painel</a>` : ''}
+        <a class="button button-${demoUrl ? 'outline' : 'primary'}" href="${quote}" ${external}>Conversar sobre um sistema</a>
+      </div>
     </div>
   </section>`;
 }
@@ -150,10 +152,92 @@ function restaurantPage(model, { page, whatsapp, photo }, root) {
             <a class="button button-outline" href="${whatsapp(reviewMessage)}" ${external}>${reviewLabel}</a>
           </div>
         </section>
-        ${systemSection(whatsapp, 'Sistemas sob medida para restaurantes', 'Organize pedidos, acompanhe reservas e centralize rotinas de atendimento. Podemos desenhar um fluxo para sua equipe e avaliar integrações com as ferramentas que a casa já usa.', 'Quero conversar sobre um sistema para o meu restaurante.')}
+        ${systemSection(whatsapp, 'Sistemas sob medida para restaurantes', 'Organize pedidos, acompanhe reservas e centralize rotinas de atendimento. Podemos desenhar um fluxo para sua equipe e avaliar integrações com as ferramentas que a casa já usa.', 'Quero conversar sobre um sistema para o meu restaurante.', `${root}${orderDemo.path}index.html`)}
       </main>
       ${subpageFooter(root)}
     `,
+  });
+}
+
+export function ordersDemoPage({ page, whatsapp }) {
+  const root = '../../';
+  const quote = whatsapp(orderDemo.quoteMessage);
+  return page({
+    title: `${orderDemo.title} | Barbetta Sistemas`,
+    description: 'Teste um painel de pedidos para restaurantes. Registre um pedido fictício e acompanhe da chegada até ficar pronto.',
+    pathname: `/${orderDemo.path}`,
+    root,
+    script: 'orders-demo.js',
+    body: `
+      ${subpageHeader(root)}
+      <main id="conteudo" class="wrap subpage orders-demo">
+        <a class="text-link" href="${root}segmentos/gastronomia/index.html#sistemas">Sistemas para restaurantes</a>
+        <header class="orders-heading">
+          <div>
+            <h1>${orderDemo.title}</h1>
+            <p class="tool-intro">Adicione um pedido fictício e acompanhe cada etapa, do recebimento até ficar pronto.</p>
+          </div>
+          <a class="button button-primary" href="${quote}" ${external}>Quero esse fluxo no meu negócio</a>
+        </header>
+        <p data-orders-fallback>Ative o JavaScript para testar o painel.</p>
+        <div data-orders-demo hidden>
+          <section class="orders-compose" aria-labelledby="orders-form-title">
+            <div class="orders-section-heading">
+              <h2 id="orders-form-title">Novo pedido</h2>
+              <button class="text-link" type="button" data-reset-orders>Reiniciar demonstração</button>
+            </div>
+            <form class="orders-form" data-order-form>
+              <label>Item
+                <select name="item" required>
+                  <option>Hambúrguer da casa</option>
+                  <option>Porção de batatas</option>
+                  <option>Prato do dia</option>
+                  <option>Suco natural</option>
+                </select>
+              </label>
+              <label>Quantidade <input name="quantity" type="number" value="1" min="1" max="20" required></label>
+              <label>Canal
+                <select name="channel" required>
+                  <option>Balcão</option>
+                  <option>Salão</option>
+                  <option>WhatsApp</option>
+                </select>
+              </label>
+              <button class="button button-primary" type="submit">Adicionar pedido</button>
+            </form>
+            <p class="orders-feedback" role="status" data-order-status></p>
+          </section>
+          <section class="orders-queue" aria-labelledby="orders-queue-title">
+            <div class="orders-section-heading">
+              <h2 id="orders-queue-title">Pedidos do dia</h2>
+              <p data-pending-orders></p>
+            </div>
+            <div class="orders-board">
+              <section class="orders-column" data-order-stage="received" aria-labelledby="orders-received">
+                <h3 id="orders-received">Recebido <span data-order-count></span></h3>
+                <div data-order-list></div>
+              </section>
+              <section class="orders-column" data-order-stage="preparing" aria-labelledby="orders-preparing">
+                <h3 id="orders-preparing">Em preparo <span data-order-count></span></h3>
+                <div data-order-list></div>
+              </section>
+              <section class="orders-column" data-order-stage="ready" aria-labelledby="orders-ready">
+                <h3 id="orders-ready">Pronto <span data-order-count></span></h3>
+                <div data-order-list></div>
+              </section>
+            </div>
+          </section>
+          <template data-order-card>
+            <article class="order-card" tabindex="-1">
+              <h4 data-order-label></h4>
+              <p data-order-item></p>
+              <p class="order-channel" data-order-channel></p>
+              <button class="button button-outline" type="button" data-advance-order></button>
+            </article>
+          </template>
+        </div>
+      </main>
+      ${subpageFooter(root)}`.replace(/^[ \t]+$/gm, ''),
   });
 }
 

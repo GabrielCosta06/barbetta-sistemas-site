@@ -1,7 +1,7 @@
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { goals, models } from './modelos.mjs';
-import { clientProjects, offers, restaurantOffer, sectors, site } from './marketing.mjs';
-import { escapeHtml, external, modelsComparisonPage, portfolioPage, previewPage, restaurantGuidePage, sectorPage, shareControl } from './paginas.mjs';
+import { clientProjects, offers, orderDemo, restaurantOffer, sectors, site } from './marketing.mjs';
+import { escapeHtml, external, modelsComparisonPage, ordersDemoPage, portfolioPage, previewPage, restaurantGuidePage, sectorPage, shareControl } from './paginas.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const source = new URL('../src/', import.meta.url);
@@ -307,7 +307,7 @@ function homepage() {
       <p>Desenvolvemos sistemas para lojas, restaurantes e empresas que precisam organizar pedidos, estoque, agendamentos e rotinas internas. Também criamos sites e catálogos.</p>
       <div class="actions">
         <a class="button button-primary" href="${contactLink}" ${external}>Pedir orçamento no WhatsApp</a>
-        <a class="button button-outline" href="#sob-medida">Ver soluções</a>
+        <a class="button button-outline" href="${orderDemo.path}index.html">Testar painel de pedidos</a>
       </div>
       <button class="motion-toggle" type="button" hidden>Ativar animações</button>
     </div>
@@ -506,6 +506,7 @@ const routes = [
   ...models.map(model => ({ path: `segmentos/${sectors[model.id].id}/`, html: sectorPage(model, newPages) })),
   { path: 'comparar/', html: modelsComparisonPage(newPages) },
   { path: 'personalizar/', html: previewPage(newPages), index: false },
+  { path: orderDemo.path, html: ordersDemoPage(newPages) },
   { path: restaurantOffer.guidePath, html: restaurantGuidePage(newPages) },
   { path: 'projetos/', html: portfolioPage(newPages), index: clientProjects.length > 0 },
 ];

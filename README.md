@@ -12,6 +12,8 @@ O conteúdo dos modelos fica em `scripts/modelos.mjs`. A estrutura das páginas 
 
 As páginas por setor e os escopos comerciais são definidos em `scripts/marketing.mjs`. O catálogo aponta para a prévia compartilhável e o comparador de modelos. O build gera também o sitemap e os metadados de compartilhamento.
 
+O [painel de pedidos](dist/sistemas/pedidos/index.html) demonstra como cadastrar um pedido e avançar pelas etapas Recebido, Em preparo e Pronto. Os dados são fictícios e o quadro reinicia ao atualizar a página.
+
 ## Contato
 
 Os links comerciais abrem o WhatsApp no número configurado em `scripts/build.mjs`. A mensagem inicial acompanha o contexto da página, como o setor, o nome do modelo ou o pedido de um sistema sob medida.
