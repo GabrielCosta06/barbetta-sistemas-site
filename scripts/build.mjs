@@ -1,13 +1,13 @@
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { goals, models } from './modelos.mjs';
-import { clientProjects, offers, sectors, site } from './marketing.mjs';
-import { escapeHtml, external, modelsComparisonPage, portfolioPage, previewPage, sectorPage, shareControl } from './paginas.mjs';
+import { clientProjects, offers, restaurantOffer, sectors, site } from './marketing.mjs';
+import { escapeHtml, external, modelsComparisonPage, portfolioPage, previewPage, restaurantGuidePage, sectorPage, shareControl } from './paginas.mjs';
 
 const output = new URL('../dist/', import.meta.url);
 const source = new URL('../src/', import.meta.url);
 const assetNames = new Set(await readdir(new URL('assets/', source)));
 const categories = [...new Set(models.map(model => model.category))];
-const restaurant = models.find(model => model.id === 'terra-e-brasa');
+const restaurant = models.find(model => model.id === restaurantOffer.modelId);
 const brand = '<a class="brand" href="#inicio" aria-label="Barbetta Sites, início"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sites</a>';
 const phone = '+55 (19) 99836-8671';
 const whatsapp = message => `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
@@ -59,6 +59,7 @@ function page({ title, description, body, root = '', className = '', script, pat
   <link rel="stylesheet" href="${root}transitions.css">${sharing ? `\n  <link rel="stylesheet" href="${root}share.css">` : ''}
   <script src="${root}navigation.js" blocking="render"></script>
   ${script ? `<script src="${root}${script}" defer></script>` : ''}${sharing ? `\n  <script src="${root}share.js" defer></script>` : ''}
+  <script src="${root}lead-source.js" defer></script>
 </head>
 <body class="${className}">
 ${body}
@@ -295,12 +296,13 @@ function homepage() {
 <main id="conteudo">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title"><span>Seu negócio</span> <span>merece um site</span> <em>à altura.</em></h1>
-      <p>Sites profissionais para empresas de todos os tamanhos. Escolha um modelo ou crie seu site sob medida.</p>
+      <h1 id="hero-title"><span>Seu negócio online,</span> <em>pronto para receber contatos.</em></h1>
+      <p>Apresente seus serviços, produtos ou cardápio em um site com contato direto pelo WhatsApp. Adapte um modelo ou crie seu site sob medida.</p>
       <div class="actions">
-        <a class="button button-primary" href="#modelos">Explorar modelos</a>
-        <a class="button button-outline" href="#sob-medida">Criar do zero</a>
+        <a class="button button-primary" href="${contactLink}" ${external}>Pedir orçamento no WhatsApp</a>
+        <a class="button button-outline" href="#modelos">Explorar modelos</a>
       </div>
+      <a class="text-link hero-sector-link" href="segmentos/gastronomia/index.html">Tenho um restaurante</a>
       <button class="motion-toggle" type="button" hidden>Ativar animações</button>
     </div>
     ${heroArtwork()}
@@ -380,7 +382,7 @@ function homepage() {
     ${brand}
     <p>Sites profissionais para empresas.</p>
     <nav aria-label="Navegação do rodapé"><a href="#modelos">Modelos</a><a href="#sob-medida">Sob medida</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#orcamento">Contato</a></nav>
-    <a class="text-link portfolio-link" href="projetos/index.html">Projetos de clientes</a>
+    ${clientProjects.length ? '<a class="text-link portfolio-link" href="projetos/index.html">Projetos de clientes</a>' : '<a class="text-link portfolio-link" href="segmentos/gastronomia/index.html">Sites para restaurantes</a>'}
     <button class="motion-toggle" type="button" hidden>Ativar animações</button>
   </div>
 </footer>`,
@@ -416,7 +418,9 @@ function modelScope(model, quote) {
 
 function demoPage(model) {
   const catalog = '../../index.html';
-  const quote = whatsapp(`Olá, Barbetta Sites! Gostei do modelo ${model.brand} e quero adaptá-lo para a minha empresa.`);
+  const isRestaurant = model.id === restaurantOffer.modelId;
+  const quote = whatsapp(isRestaurant ? restaurantOffer.quoteMessage : `Olá, Barbetta Sites! Gostei do modelo ${model.brand} e quero adaptá-lo para a minha empresa.`);
+  const quoteLabel = isRestaurant ? restaurantOffer.quoteLabel : 'Quero este modelo';
   return page({
     title: `${model.brand} | Demonstração Barbetta Sites`,
     description: `Demonstração de site para ${model.category.toLowerCase()} desenvolvida pela Barbetta Sites.`,
@@ -432,7 +436,7 @@ function demoPage(model) {
   <div class="container sample-layout">
     <a href="${catalog}#modelos">Voltar aos modelos</a>
     <a class="sample-scope-link" href="#recursos-do-modelo">Recursos do modelo</a>
-    <a class="sample-cta" href="${quote}" ${external}>Quero este modelo</a>
+    <a class="sample-cta" href="${quote}" ${external}>${quoteLabel}</a>
   </div>
 </div>
 <div class="theme theme-${model.theme}">
@@ -496,6 +500,7 @@ const routes = [
   ...models.map(model => ({ path: `segmentos/${sectors[model.id].id}/`, html: sectorPage(model, newPages) })),
   { path: 'comparar/', html: modelsComparisonPage(newPages) },
   { path: 'personalizar/', html: previewPage(newPages), index: false },
+  { path: restaurantOffer.guidePath, html: restaurantGuidePage(newPages) },
   { path: 'projetos/', html: portfolioPage(newPages), index: clientProjects.length > 0 },
 ];
 await Promise.all(routes.map(async ({ path, html }) => {

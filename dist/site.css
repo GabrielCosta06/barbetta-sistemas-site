@@ -357,6 +357,14 @@ h2 { font-size: clamp(2.15rem, 4.2vw, 3.85rem); line-height: 1.04; }
 .segment-details { margin-top: clamp(3rem, 7vw, 6rem); }
 .segment-details > .text-link { display: inline-block; margin-top: 1.35rem; }
 .segment-grid p { margin-top: .55rem; }
+.hero-sector-link { display: inline-block; margin-top: 1.2rem; }
+.review-card { max-width: 48rem; }
+.review-card p { margin: .8rem 0 1.25rem; }
+.restaurant-guide > section { max-width: 48rem; margin-top: 2.25rem; }
+.restaurant-guide :is(p, dd) { color: var(--muted); }
+.restaurant-guide section :is(p, dl) { margin-top: .75rem; }
+.restaurant-guide dt { margin-top: 1rem; font-weight: 700; }
+.restaurant-guide dd { margin: .25rem 0 0; }
 .case-grid, .brand-tool-grid, .model-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 4vw, 2.7rem); }
 .case-grid dt { font-weight: 700; color: var(--accent); }
 .case-grid dd { margin: .25rem 0 1rem; }

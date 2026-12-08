@@ -3,12 +3,24 @@ export const site = {
   email: '',
 };
 
+export const restaurantOffer = {
+  modelId: 'terra-e-brasa',
+  title: 'Cardápio online e pedidos de reserva pelo WhatsApp',
+  description: 'Reúna cardápio, horários e endereço em um site fácil de usar no celular. O cliente consulta as informações e fala direto com a sua equipe.',
+  quoteLabel: 'Pedir orçamento no WhatsApp',
+  quoteMessage: 'Olá, Barbetta Sites! Quero um orçamento para um site com cardápio online para meu restaurante.',
+  reviewLabel: 'Pedir análise do meu cardápio',
+  reviewMessage: 'Olá, Barbetta Sites! Quero uma análise gratuita de como meu cardápio aparece no celular. O link atual é: ',
+  guideTitle: 'Quanto custa um site para restaurante?',
+  guidePath: 'guias/quanto-custa-site-para-restaurante/',
+};
+
 export const sectors = {
   'terra-e-brasa': {
     id: 'gastronomia',
     name: 'Gastronomia',
     title: 'Sites para restaurantes e negócios de gastronomia',
-    description: 'Apresente seu cardápio, os horários e o endereço do estabelecimento. Mostre como reservar uma mesa ou entrar em contato.',
+    description: restaurantOffer.description,
     sections: [
       ['Cardápio fácil de consultar', 'Organize pratos, bebidas e preços por categoria para o cliente encontrar o que procura pelo celular.'],
       ['Informações da casa', 'Reúna endereço, horários e fotos do espaço para o visitante planejar a visita.'],

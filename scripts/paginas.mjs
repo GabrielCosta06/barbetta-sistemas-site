@@ -1,5 +1,5 @@
 import { goals, models } from './modelos.mjs';
-import { clientProjects, sectors, site } from './marketing.mjs';
+import { clientProjects, restaurantOffer, sectors, site } from './marketing.mjs';
 
 const palette = {
   terra: '#E5D49A',
@@ -33,7 +33,7 @@ export function subpageHeader(root, contactLink) {
         <a class="brand" href="${root}index.html#inicio"><span class="brand-mark" aria-hidden="true">B</span>Barbetta Sites</a>
         <nav aria-label="Navegação principal">
           <a class="text-link" href="${root}index.html#modelos">Catálogo</a>
-          <a class="button button-outline" href="${contactLink}" ${external}>Chamar no WhatsApp</a>
+          ${contactLink ? `<a class="button button-outline" href="${contactLink}" ${external}>Chamar no WhatsApp</a>` : ''}
         </nav>
       </div>
     </header>`;
@@ -56,6 +56,9 @@ function subpageFooter(root) {
 export function sectorPage(model, { page, whatsapp, photo }) {
   const sector = sectors[model.id];
   const root = '../../';
+  if (model.id === restaurantOffer.modelId) {
+    return restaurantPage(model, { page, whatsapp, photo }, sector.title, root);
+  }
   const quote = whatsapp(`Olá, Barbetta Sites! Quero conversar sobre um site para o setor de ${sector.name.toLowerCase()}.`);
   return page({
     title: `${sector.title} | Barbetta Sites`,
@@ -83,6 +86,99 @@ export function sectorPage(model, { page, whatsapp, photo }) {
             ${sector.sections.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('')}
           </div>
           <a class="text-link" href="${root}personalizar/index.html?modelo=${model.id}">Testar o modelo com minha marca</a>
+        </section>
+      </main>
+      ${subpageFooter(root)}
+    `,
+  });
+}
+
+function restaurantPage(model, { page, whatsapp, photo }, title, root) {
+  const { quoteLabel, quoteMessage, reviewLabel, reviewMessage, guideTitle, guidePath } = restaurantOffer;
+  const quote = whatsapp(quoteMessage);
+  const demoPath = `${root}modelos/${model.id}/index.html`;
+  const previewPath = `${root}personalizar/index.html?modelo=${model.id}&amp;tela=celular`;
+  return page({
+    title: `${title} | Barbetta Sites`,
+    description: restaurantOffer.description,
+    pathname: '/segmentos/gastronomia/',
+    image: `/assets/share/${model.id}.jpg`,
+    root,
+    body: `
+      ${subpageHeader(root)}
+      <main id="conteudo" class="subpage">
+        <section class="segment-hero wrap">
+          <div>
+            <h1>${restaurantOffer.title}</h1>
+            <p>${restaurantOffer.description}</p>
+            <div class="actions">
+              <a class="button button-primary" href="${quote}" ${external}>${quoteLabel}</a>
+              <a class="button button-outline" href="${demoPath}">Ver demonstração</a>
+            </div>
+          </div>
+          ${photo(model.image, { root, alt: model.alt, sizes: '(max-width: 760px) 90vw, 43vw', priority: true })}
+        </section>
+        <section class="wrap segment-details" aria-labelledby="pacote-title">
+          <h2 id="pacote-title">O que vem no site</h2>
+          <div class="segment-grid">
+            <article><h3>Cardápio para celular</h3><p>Pratos, bebidas e preços organizados por categoria, com as fotos que você enviar.</p></article>
+            <article><h3>Informações da casa</h3><p>Endereço, horários e link para rotas em um único lugar.</p></article>
+            <article><h3>Pedidos de reserva</h3><p>O botão abre uma conversa com sua equipe no WhatsApp, onde vocês confirmam a disponibilidade.</p></article>
+          </div>
+          <p class="tool-intro">Na proposta, combinamos valor, prazo, domínio, hospedagem e quem atualiza o cardápio. Se você já usa uma plataforma de reservas, podemos avaliar a integração.</p>
+          <div class="actions">
+            <a class="button button-outline" href="${previewPath}">Testar com a minha marca</a>
+            <a class="text-link" href="${root}${guidePath}index.html">${guideTitle}</a>
+          </div>
+        </section>
+        <section class="wrap segment-details" aria-labelledby="analise-title">
+          <div class="offer-card review-card">
+            <h2 id="analise-title">Como seu cardápio aparece no celular?</h2>
+            <p>Mande o link atual pelo WhatsApp. A análise gratuita mostra um ponto que dificulta a consulta e uma forma de ajustar. Se você ainda não tem um link, diga onde seus clientes costumam ver o cardápio.</p>
+            <a class="button button-outline" href="${whatsapp(reviewMessage)}" ${external}>${reviewLabel}</a>
+          </div>
+        </section>
+      </main>
+      ${subpageFooter(root)}
+    `,
+  });
+}
+
+export function restaurantGuidePage({ page, whatsapp }) {
+  const { guideTitle, guidePath, quoteMessage, quoteLabel } = restaurantOffer;
+  const root = '../../';
+  const quote = whatsapp(quoteMessage);
+  const description = 'Veja o que muda o preço de um site para restaurante e o que pedir na proposta para comparar escopo, domínio, hospedagem e manutenção.';
+  return page({
+    title: `${guideTitle} | Barbetta Sites`,
+    description,
+    pathname: `/${guidePath}`,
+    image: `/assets/share/${restaurantOffer.modelId}.jpg`,
+    root,
+    body: `
+      ${subpageHeader(root, quote)}
+      <main id="conteudo" class="wrap subpage tool-page restaurant-guide">
+        <h1>${guideTitle}</h1>
+        <p class="tool-intro">Um site com cardápio, horários, endereço e botão de WhatsApp tem um escopo menor que um projeto com pedidos online, agenda de reservas ou painel de edição. O orçamento depende dessas escolhas e do material que você já tem.</p>
+        <section aria-labelledby="valor-site">
+          <h2 id="valor-site">O que entra no orçamento</h2>
+          <dl>
+            <dt>Estrutura e conteúdo</dt><dd>Quantidade de páginas, itens do cardápio, fotos disponíveis e necessidade de editar textos.</dd>
+            <dt>Pedidos e reservas</dt><dd>O botão de WhatsApp abre uma conversa. Uma agenda com disponibilidade em tempo real ou um checkout exige integração e pode ter custos próprios.</dd>
+            <dt>Domínio, hospedagem e atualizações</dt><dd>Peça os valores recorrentes, os prazos de renovação, a titularidade do domínio e quem vai publicar mudanças de preço ou de prato.</dd>
+          </dl>
+        </section>
+        <section aria-labelledby="comparar-propostas">
+          <h2 id="comparar-propostas">Como comparar duas propostas</h2>
+          <p>Compare o valor da criação, o custo para manter o site, o prazo a partir do envio do material, as revisões e o suporte após a publicação. Se o cardápio muda com frequência, peça para ver como uma alteração será feita.</p>
+        </section>
+        <section aria-labelledby="pedir-orcamento">
+          <h2 id="pedir-orcamento">O que enviar para receber um valor</h2>
+          <p>Envie o link do cardápio ou perfil atual, indique como recebe pedidos ou reservas hoje e diga se tem uma data para publicar.</p>
+          <div class="actions">
+            <a class="button button-primary" href="${quote}" ${external}>${quoteLabel}</a>
+            <a class="button button-outline" href="${root}segmentos/gastronomia/index.html">Ver o site para restaurantes</a>
+          </div>
         </section>
       </main>
       ${subpageFooter(root)}
@@ -125,13 +221,13 @@ export function previewPage({ page, contactLink, photo }) {
       ${subpageHeader('../', contactLink)}
       <main id="conteudo" class="wrap subpage tool-page" data-brand-tool>
         <h1>Experimente sua marca no modelo</h1>
-        <p class="tool-intro">Escolha um modelo, teste nome e cor e compartilhe a prévia.</p>
+        <p class="tool-intro">Escolha um modelo, teste nome e cor e peça um orçamento com a prévia que você montou.</p>
         <div class="brand-tool-grid">
           <div class="tool-controls">
             <label>Modelo<select data-preview-model>${options()}</select></label>
             <label>Nome da empresa<input type="text" maxlength="60" placeholder="Ex.: Minha Empresa" data-preview-input></label>
             <label class="tool-color">Cor da marca <input type="color" value="${palette[first.theme]}" data-preview-color></label>
-            <a class="button button-primary" href="${contactLink}" data-preview-contact ${external}>Conversar sobre esta prévia</a>
+            <a class="button button-primary" href="${contactLink}" data-preview-contact ${external}>Pedir orçamento desta prévia</a>
             ${shareControl('./index.html', 'Copiar link da prévia')}
           </div>
           <div>
